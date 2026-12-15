@@ -1,0 +1,360 @@
+{
+  "schema_version": "1.1",
+  "timezone": "Asia/Jerusalem",
+  "language": "he-IL",
+  "activation": {
+    "status": "pending_clinical_review",
+    "discharge_date": null,
+    "day_number_rule": "Discharge date is day 1, subject to confirmation",
+    "enable_medication_reminders": false
+  },
+  "sources": [
+    {
+      "id": "prescription",
+      "description": "Photographed prescription"
+    },
+    {
+      "id": "schedule",
+      "description": "Photographed first-month treatment table"
+    },
+    {
+      "id": "user",
+      "description": "Hourly daytime exercise requirement"
+    }
+  ],
+  "medications": [
+    {
+      "id": "rokacet",
+      "name": "Rokacet Plus",
+      "hebrew_name": "רוקסט פלוס",
+      "dose": 1,
+      "dose_unit": "tablet",
+      "times": [
+        "08:00",
+        "13:00",
+        "20:00"
+      ],
+      "duration_days": null,
+      "strength_as_written": "500 mg",
+      "start_day": 1,
+      "optional_doses": [
+        {
+          "time": "00:00",
+          "day_offset": 1,
+          "condition": "as_needed",
+          "display_time": "24:00"
+        }
+      ],
+      "purpose": "pain",
+      "source_ids": [
+        "prescription",
+        "schedule"
+      ],
+      "schedule_source": "schedule",
+      "dose_source": "prescription",
+      "pharmacy_reference": {
+        "prescription_frequency_per_day": 4,
+        "prescription_duration_days": 30
+      },
+      "schedule_context": "first-month treatment table; individual stop day not specified",
+      "review_required": true
+    },
+    {
+      "id": "optalgin",
+      "name": "Optalgin",
+      "hebrew_name": "אופטלגין",
+      "dose": 40,
+      "dose_unit": "drops",
+      "times": [
+        "10:00",
+        "16:00",
+        "22:00"
+      ],
+      "duration_days": null,
+      "start_day": 1,
+      "purpose": "pain",
+      "source_ids": [
+        "prescription",
+        "schedule"
+      ],
+      "review_required": true,
+      "schedule_source": "schedule",
+      "dose_source": "prescription",
+      "pharmacy_reference": {
+        "prescription_quantity_as_written": "1 op"
+      },
+      "schedule_context": "first-month treatment table; individual stop day not specified"
+    },
+    {
+      "id": "celcox",
+      "name": "Celcox",
+      "hebrew_name": "סלקוקס",
+      "dose": 1,
+      "dose_unit": "tablet",
+      "times": [
+        "18:00"
+      ],
+      "duration_days": null,
+      "strength_as_written": "200 mg",
+      "start_day": 1,
+      "purpose": "pain",
+      "source_ids": [
+        "prescription",
+        "schedule"
+      ],
+      "schedule_source": "schedule",
+      "dose_source": "prescription",
+      "pharmacy_reference": {
+        "prescription_duration_days": 10
+      },
+      "schedule_context": "first-month treatment table; individual stop day not specified",
+      "review_required": true
+    },
+    {
+      "id": "percocet",
+      "name": "Percocet",
+      "hebrew_name": "פרקוסט",
+      "dose": 1,
+      "dose_unit": "tablet",
+      "times": [],
+      "duration_days": null,
+      "strength_as_written": "5 mg",
+      "start_day": null,
+      "purpose": "severe pain",
+      "mode": "replacement_only_after_clinician_consultation",
+      "replaces": "rokacet",
+      "source_ids": [
+        "prescription",
+        "schedule"
+      ],
+      "review_required": true,
+      "schedule_source": "schedule",
+      "dose_source": "prescription",
+      "pharmacy_reference": {
+        "prescription_frequency_per_day": 3,
+        "prescription_duration_days": 14
+      },
+      "automatic_reminders": false
+    },
+    {
+      "id": "nexium",
+      "name": "Nexium",
+      "hebrew_name": "נקסיום",
+      "dose": 1,
+      "dose_unit": "tablet",
+      "times": [],
+      "duration_days": null,
+      "strength_as_written": "20 mg",
+      "start_day": 1,
+      "timing_as_written": "morning on days 1–4; appears under morning and evening heading on days 5–28; frequency needs confirmation",
+      "purpose": "acid suppression",
+      "source_ids": [
+        "prescription",
+        "schedule"
+      ],
+      "review_required": true,
+      "schedule_source": "schedule",
+      "dose_source": "prescription",
+      "pharmacy_reference": {
+        "prescription_frequency_per_day": 1,
+        "prescription_duration_days": 21
+      },
+      "phases": [
+        {
+          "start_day": 1,
+          "end_day": 4,
+          "periods": [
+            "morning"
+          ]
+        },
+        {
+          "start_day": 5,
+          "end_day": 28,
+          "periods": null,
+          "status": "confirm whether morning only or morning and evening"
+        }
+      ]
+    },
+    {
+      "id": "laxadine",
+      "name": "Laxadine",
+      "hebrew_name": "לקסדין",
+      "dose": 1,
+      "dose_unit": "tablet",
+      "times": [],
+      "duration_days": null,
+      "start_day": 1,
+      "timing_as_written": "evening before sleep as needed",
+      "mode": "as_needed",
+      "purpose": "constipation",
+      "alternatives_as_written": [
+        "Benefiber",
+        "Normalax"
+      ],
+      "source_ids": [
+        "prescription",
+        "schedule"
+      ],
+      "review_required": true,
+      "schedule_source": "schedule",
+      "dose_source": "prescription",
+      "pharmacy_reference": {
+        "prescription_frequency_per_day": 1,
+        "prescription_duration_days": 14
+      }
+    },
+    {
+      "id": "clexane",
+      "name": "Clexane",
+      "hebrew_name": "קלקסן",
+      "dose": 1,
+      "dose_unit": "injection",
+      "times": [],
+      "duration_days": 4,
+      "strength_as_written": "40 mg",
+      "start_day": 1,
+      "end_day": 4,
+      "timing_as_written": "morning",
+      "purpose": "blood clot prevention",
+      "source_ids": [
+        "prescription",
+        "schedule"
+      ],
+      "schedule_source": "schedule",
+      "dose_source": "prescription"
+    },
+    {
+      "id": "eliquis",
+      "name": "Eliquis",
+      "hebrew_name": "אליקוויס",
+      "dose": 1,
+      "dose_unit": "tablet",
+      "times": [],
+      "duration_days": 24,
+      "strength_as_written": "2.5 mg",
+      "start_day": 5,
+      "end_day": 28,
+      "timing_as_written": "morning and evening",
+      "purpose": "blood clot prevention",
+      "source_ids": [
+        "prescription",
+        "schedule"
+      ],
+      "schedule_source": "schedule",
+      "dose_source": "prescription",
+      "pharmacy_reference": {
+        "prescription_frequency_per_day": 2
+      }
+    }
+  ],
+  "exercise": {
+    "source_id": "user",
+    "frequency_minutes": 60,
+    "days_of_week": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "daytime_window": {
+      "start": "08:00",
+      "end": "20:00",
+      "end_inclusive": true,
+      "is_assumption": true
+    },
+    "start_day": null,
+    "duration_days": null,
+    "exercise_details": [],
+    "requires_physio_confirmation": true,
+    "reminders_enabled": false,
+    "completion_tracking": true
+  },
+  "instructions": [
+    {
+      "source_id": "schedule",
+      "text": "If pain treatment is insufficient, consult the team before replacing Rokacet with Percocet."
+    },
+    {
+      "source_id": "schedule",
+      "text": "Pain treatment is recommended before physiotherapy and before sleep; do not generate extra doses from this instruction."
+    },
+    {
+      "source_id": "schedule",
+      "text": "If the blood stain on the dressing expands, send a photo, notify the team and follow their instructions."
+    },
+    {
+      "source_id": "schedule",
+      "text": "Reduced mobility and medication may cause constipation. Maintain fluids, appropriate nutrition and movement. The sheet lists evening constipation remedies as needed; stop Laxadine if diarrhea occurs."
+    },
+    {
+      "source_id": "prescription",
+      "text": "Purchase all medications including four Clexane injections and 48 Eliquis tablets for use from discharge."
+    },
+    {
+      "source_id": "prescription",
+      "text": "The sheet directs contacting the treating physician and stopping the implicated medication if rash, itching or another adverse effect occurs; seek immediate professional guidance, particularly for anticoagulants."
+    }
+  ],
+  "review_items": [
+    {
+      "id": "percocet_switch",
+      "text": "Confirm replacement dose schedule and when to stop Rokacet; do not schedule both automatically."
+    },
+    {
+      "id": "anticoagulant_transition",
+      "text": "Confirm discharge date, exact injection and tablet times, and transition from Clexane to Eliquis; avoid unintended overlap."
+    },
+    {
+      "id": "exercise",
+      "text": "Confirm waking hours, exercise type, repetitions, restrictions, and recovery duration."
+    },
+    {
+      "id": "medication_reconciliation",
+      "text": "Confirm handwritten substitutions, medication packaging, interactions and entire regimen with treating clinician or pharmacist before activation."
+    },
+    {
+      "id": "pain_treatment_stop_days",
+      "text": "Schedule is headed first month but does not specify individual stop dates for Rokacet, Optalgin or Celcox. Pharmacy durations are reference only; confirm stop dates before generating ongoing reminders."
+    },
+    {
+      "id": "nexium_frequency",
+      "text": "Schedule lists Nexium in both phases; confirm whether morning and evening heading applies to Nexium or just Eliquis on days 5–28."
+    },
+    {
+      "id": "laxadine_dose",
+      "text": "Evening as needed per schedule; confirm dose and choice of remedy."
+    }
+  ],
+  "app_rules": {
+    "no_automatic_extra_or_catch_up_doses": true,
+    "no_automatic_medication_substitution": true,
+    "missing_duration_means_unknown_not_indefinite": true,
+    "optional_doses_not_counted_as_missed": true,
+    "medication_reminder_requires_confirmed_schedule": true,
+    "track_actual_time": true,
+    "event_statuses": [
+      "pending",
+      "completed",
+      "skipped",
+      "missed"
+    ],
+    "exercise_window_editable": true,
+    "schedule_overrides_pharmacy_reference": true,
+    "do_not_infer_stop_dates_from_pharmacy_quantities": true,
+    "unknown_stop_dates_require_confirmation": true
+  },
+  "clinic": {
+    "name_as_written": "Prof. Ronen Debi",
+    "phone": "08-9349841",
+    "email": "ronendo9@gmail.com",
+    "website": "www.ronendebi.co.il"
+  },
+  "source_policy": {
+    "schedule": "authoritative for timing, frequency, conditional use and explicit treatment phases",
+    "prescription": "reference for dispensed quantities and dose strengths; not an automatic scheduling source",
+    "user": "hourly daytime exercises"
+  }
+}

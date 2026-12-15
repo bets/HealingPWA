@@ -1,0 +1,2684 @@
+{
+  "startedAt": "2026-12-15T17:43:34.999107+02:00",
+  "checks": [
+    {
+      "name": "tools/prepare_site.py assembles _site successfully",
+      "ok": true,
+      "detail": "prepared C:\\Users\\B. Marcus\\source\\repos\\HealingPWA\\_site\n  plan.filename -> patient_recovery_core_v1_1.json\n  shell cache   -> healing-shell-966424062998\n  json copied   -> patient_recovery_core_v1_1.json\n  shell files   -> 12\n  rewritten     -> sw.js, js/app.js\n"
+    },
+    {
+      "name": "Build step leaves the repo sources untouched (sw.js, js/app.js, js/plan.js, index.html, styles.css, manifest, plan.filename)",
+      "ok": true,
+      "detail": "{}"
+    },
+    {
+      "name": "plan.filename holds one plain *.json filename that exists at the repo root",
+      "ok": true,
+      "detail": "patient_recovery_core_v1_1.json"
+    },
+    {
+      "name": "Every *.json at the repo root is present in the built _site with identical bytes",
+      "ok": true,
+      "detail": "root=['patient_recovery_core_v1_1.json']"
+    },
+    {
+      "name": "Built _site/sw.js carries a content-derived cache version (healing-shell-<12 hex>), not the manual placeholder",
+      "ok": true,
+      "detail": "built='healing-shell-966424062998'"
+    },
+    {
+      "name": "Built _site/sw.js and _site/js/app.js use the plan filename from plan.filename (repo sources keep their placeholder/default)",
+      "ok": true,
+      "detail": "built_sw_has=True, built_app_has=True"
+    },
+    {
+      "name": "prepare_site.py is deterministic (rebuild gives identical sw.js bytes and version)",
+      "ok": true,
+      "detail": "rc=0, version='healing-shell-966424062998'"
+    },
+    {
+      "name": "Switching plan.filename (scratch repo) rewrites PLAN_FILENAME in the built sw.js and js/app.js and copies the new plan JSON",
+      "ok": true,
+      "detail": "rc=0; stderr="
+    },
+    {
+      "name": "Changing plan.filename changes the derived cache version",
+      "ok": true,
+      "detail": "base=healing-shell-966424062998, switched=healing-shell-9f142cb6ed1d"
+    },
+    {
+      "name": "Changing a shell file changes the derived cache version (automatic shell cache busting)",
+      "ok": true,
+      "detail": "before=healing-shell-9f142cb6ed1d, after=healing-shell-393b7b8b593f"
+    },
+    {
+      "name": "Scratch rebuild also leaves its repo sources untouched (sw.js still has the dev placeholder)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "prepare_site.py refuses a plan.filename whose file is missing (non-zero exit, clear error)",
+      "ok": true,
+      "detail": "rc=1, stderr=prepare_site: ERROR: plan.filename points to 'does_not_exist_v9.json', but C:\\Users\\B. Marcus\\.minimax\\bunny\\spaces\\HealingPWA-f54e761e-e3b3-4e22-a9e6-e90f925eb"
+    },
+    {
+      "name": "First run shows Day 1 onboarding instead of an empty dashboard",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "HTML is English and LTR",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Onboarding heading is English",
+      "ok": true,
+      "detail": "Let’s start with your Day 1"
+    },
+    {
+      "name": "No Hebrew on onboarding screen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "No language toggle exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Onboarding wordmark reads 'HealingIM'",
+      "ok": true,
+      "detail": "HealingIM"
+    },
+    {
+      "name": "Browser tab title shows HealingIM, not HealingPWA",
+      "ok": true,
+      "detail": "HealingIM — Recovery companion"
+    },
+    {
+      "name": "No 'HealingPWA' text is visible on onboarding",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Onboarding inline logo is the hexagram (evenodd path, two closed subpaths, no heart curves)",
+      "ok": true,
+      "detail": "[{'rule': 'evenodd', 'ms': 2, 'curves': False, 'fill': '#ffffff'}]"
+    },
+    {
+      "name": "'Today is Day 1' uses Asia/Jerusalem date",
+      "ok": true,
+      "detail": "2026-12-15 vs 2026-12-15"
+    },
+    {
+      "name": "Onboarding saves Day 1 and dashboard opens on Day 1",
+      "ok": true,
+      "detail": "Hello, Day 1"
+    },
+    {
+      "name": "Header shows the full date",
+      "ok": true,
+      "detail": "Tuesday, 15 December 2026"
+    },
+    {
+      "name": "Sidebar wordmark reads 'HealingIM' and the tab title is 'HealingIM — Recovery companion'",
+      "ok": true,
+      "detail": "HealingIM / HealingIM — Recovery companion"
+    },
+    {
+      "name": "Dashboard has no visible 'HealingPWA' text",
+      "ok": true,
+      "detail": "HealingIM\nRecovery companion\nOverview\nMy tasks\nGuidance & info\nSettings\nNo reminders\nYour data stays on this device\nPlan"
+    },
+    {
+      "name": "Every inline brand mark on the dashboard is the hexagram (sidebar, top bar, plan chip)",
+      "ok": true,
+      "detail": "[{'rule': 'evenodd', 'ms': 2, 'curves': False}, {'rule': 'evenodd', 'ms': 2, 'curves': False}, {'rule': 'evenodd', 'ms': 2, 'curves': False}]"
+    },
+    {
+      "name": "State stores Day 1 as a calendar date",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "No Hebrew outside allowed medication-name hints (dashboard)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Day 1 derives 7 medication doses + 1 daily exercise from JSON",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "All scheduled medication ids come from the JSON",
+      "ok": true,
+      "detail": "['med:rokacet:08:00', 'exercise:daily', 'med:optalgin:10:00', 'med:rokacet:13:00', 'med:optalgin:16:00', 'med:celcox:18:00', 'med:rokacet:20:00', 'med:optalgin:22:00']"
+    },
+    {
+      "name": "No invented Percocet/Nexium/Clexane schedule",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Unknown stop dates read 'Stop date unknown'",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Word 'ongoing' is never used for unknown stop dates",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "English primary name with Hebrew secondary hint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Desktop: status pill sits in the first row, flush against the card's right edge, in every task card",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Desktop: meta row holds only time/dose/purpose and the stop badge sits on its own line below it (exercise card has none)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Desktop: 'Not marked yet' shows on every unmarked Day 1 card (no marking timestamp yet)",
+      "ok": true,
+      "detail": "[('med:rokacet:08:00', 'Not marked yet'), ('exercise:daily', 'Not marked yet'), ('med:optalgin:10:00', 'Not marked yet'), ('med:rokacet:13:00', 'Not marked yet'), ('med:optalgin:16:00', 'Not marked yet'), ('med:celcox:18:00', 'Not marked yet'), ('med:rokacet:20:00', 'Not marked yet'), ('med:optalgin:22:00', 'Not marked yet')]"
+    },
+    {
+      "name": "As-needed section lists exactly the 24:00 Rokacet entry and Laxadine",
+      "ok": true,
+      "detail": "As needed\n\nThese entries are not counted in today’s tasks and are never marked as missed.\n\nNot counted in progress\nRokacet Plus רוקסט פלוס\n24:00\nAs needed\n1 tablet\nFor pain\nAs needed\n\nAn as-needed entry from the plan. It does not add an extra dose automatically.\n\nLaxadine לקסדין\nAs needed\n1 tablet\nFor constipation\nAs needed\n\nevening before sleep as needed\n\nAlternatives listed in the plan: Benefiber, Normalax"
+    },
+    {
+      "name": "Needs-confirmation has Percocet, Nexium and Clexane (Day 1)",
+      "ok": true,
+      "detail": "Needs confirmation\n\nThese entries are not scheduled automatically and are not counted in today’s tasks.\n\nPercocet פרקוסט\n1 tablet\nNot scheduled\n\nOnly instead of Rokacet Plus, and only after consulting the treating team.\n\nNo automatic substitution, and do not schedule both together.\n\nNexium נקסיום\n1 tablet\nNot scheduled\n\nThe frequency in the current phase is not unambiguous in the plan, so this medicine is not scheduled.\n\nDays 1–4\nMorning\nCurrent phase\nDays 5–28\n\nPlan wording: confirm whether morning only or morning and evening\n\nClexane קלקסן\n1 injection\nNot scheduled\n\nThe plan does not list an exact administration time, so this medicine is not scheduled.\n\nPlan wording: morning"
+    },
+    {
+      "name": "Percocet states it replaces Rokacet Plus only after clinician consultation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Nexium ambiguous phase is shown as needing confirmation, not scheduled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "No alert/notification permission or Notification API use is triggered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Stat values: 0 done / 8 pending / 0 skipped / 0 missed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Medication filter shows 7 medication tasks only",
+      "ok": true,
+      "detail": "['medication']"
+    },
+    {
+      "name": "Medication filter keeps as-needed + needs-confirmation sections",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Exercise filter shows the single exercise task only",
+      "ok": true,
+      "detail": "['exercise']"
+    },
+    {
+      "name": "Exercise filter hides medication-only sections",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "All filter restores 8 tasks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Marked medication shows 'Marked: dd/mm/yyyy · HH:mm' in Jerusalem date",
+      "ok": true,
+      "detail": "Marked: 15/12/2026 · 17:43"
+    },
+    {
+      "name": "Medication entry stores completed + exact ISO timestamp",
+      "ok": true,
+      "detail": "{'status': 'completed', 'markedAt': '2026-12-15T15:43:44.284Z'}"
+    },
+    {
+      "name": "Changing status replaces the entry and updates timestamp (missed)",
+      "ok": true,
+      "detail": "{'status': 'missed', 'markedAt': '2026-12-15T15:43:45.562Z'}"
+    },
+    {
+      "name": "Missed state is visible on the card",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Changing status back to done updates timestamp again",
+      "ok": true,
+      "detail": "{'status': 'completed', 'markedAt': '2026-12-15T15:43:46.797Z'}"
+    },
+    {
+      "name": "Card displays the marking timestamp after status changes",
+      "ok": true,
+      "detail": "Marked: 15/12/2026 · 17:43"
+    },
+    {
+      "name": "Exercise item stores completed + timestamp and shows it on the card",
+      "ok": true,
+      "detail": "Marked: 15/12/2026 · 17:43"
+    },
+    {
+      "name": "Stats update to 2 done / 6 pending / 0 skipped / 0 missed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Donut shows 25% (2 of 8)",
+      "ok": true,
+      "detail": "Today\n\nToday’s completion\n25%\n25%\n2 of 8\nCompleted\n2\nNot completed\n6"
+    },
+    {
+      "name": "Last-7-days row has 7 progress columns with today highlighted",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Next up is the next pending item by time",
+      "ok": true,
+      "detail": "18:00 / Celcox סלקוקס; expected ('18:00', 'Celcox')"
+    },
+    {
+      "name": "No Hebrew outside allowed hints after marking",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "No untranslated UI keys on the marked dashboard",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Medication filter preserves the done mark",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Exercise filter preserves the done mark",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Reload keeps Day 1 and Day 1 header",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Reload keeps medication mark and timestamp",
+      "ok": true,
+      "detail": "Marked: 15/12/2026 · 17:43"
+    },
+    {
+      "name": "Reload keeps exercise mark and timestamp",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Reload keeps as-needed and needs-confirmation sections",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Reload keeps stats at 2 done / 6 pending",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Settings view opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Settings has no language card/toggle",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "No Hebrew in Settings",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Settings shows 'HealingIM' in the install card and never 'HealingPWA'",
+      "ok": true,
+      "detail": "Install app\n\nKeep HealingIM one tap away. Installed, it opens full screen like an app and works offline.\n\nKeep it close\n\nAdd to Home Screen\n\nTo install HealingI"
+    },
+    {
+      "name": "Settings rejects an exercise window whose start is not before its end",
+      "ok": true,
+      "detail": "The exercise window is not valid: the start time must be before the end time."
+    },
+    {
+      "name": "Rejected window is not saved",
+      "ok": true,
+      "detail": "{'day1Date': '2026-12-15', 'language': 'en', 'exerciseWindow': None, 'filter': 'all'}"
+    },
+    {
+      "name": "Settings previews Day 2 live when Day 1 is yesterday",
+      "ok": true,
+      "detail": "With the date in the field, today is Day 2."
+    },
+    {
+      "name": "Settings save confirmation is shown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Day 1 and custom exercise window are saved",
+      "ok": true,
+      "detail": "{'day1Date': '2026-12-14', 'language': 'en', 'exerciseWindow': {'start': '07:15', 'end': '19:45'}, 'filter': 'all'}"
+    },
+    {
+      "name": "Custom window offers a localized 'Use plan default' action",
+      "ok": true,
+      "detail": "Use plan default"
+    },
+    {
+      "name": "No untranslated UI keys on Settings",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Changing Day 1 updates header to Day 2 (Asia/Jerusalem)",
+      "ok": true,
+      "detail": "Hello, Day 2"
+    },
+    {
+      "name": "Day 1 change does not rewrite statuses keyed by calendar date",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Marks and timestamps remain visible after Day 1 change",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Custom exercise window is reflected in the exercise task",
+      "ok": true,
+      "detail": "Daily movement\nDone\n07:15–19:45\n60 min\n\n60 minutes of movement within today’s window (07:15–19:45).\n\nMarked: 15/12/2026 · 17:43\nPending\nDone\nSkip\nMissed"
+    },
+    {
+      "name": "Day 2 stats still count only today's completed items (2 of 8)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Guidance renders plan instructions with their sources",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Review checklist has 7 unticked items initially",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Review item checkbox is now checked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Ticking a review item stores it and shows a timestamp",
+      "ok": true,
+      "detail": "Ticked: 15/12/2026 · 17:43"
+    },
+    {
+      "name": "Review tick is stored with checkedAt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Clinic phone/email/website are real links",
+      "ok": true,
+      "detail": "[{'href': 'tel:089349841', 'target': None, 'text': 'Phone\\n08-9349841'}, {'href': 'mailto:ronendo9@gmail.com', 'target': None, 'text': 'Email\\nronendo9@gmail.com'}, {'href': 'https://www.ronendebi.co.il', 'target': '_blank', 'text': 'Website\\nwww.ronendebi.co.il'}]"
+    },
+    {
+      "name": "No notification/reminder controls exist in guidance",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Reload keeps review tick, Day 2, custom window and marks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Export downloads a valid HealingIM backup (internal app marker kept as HealingPWA)",
+      "ok": true,
+      "detail": "healingpwa-backup-2026-12-15.json, entries=2"
+    },
+    {
+      "name": "Backup contains Day 1, custom window and review tick",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Pre-restore mutation added a third entry",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Restore asks for confirmation and summarizes the backup",
+      "ok": true,
+      "detail": "Restore this backup?\n\nThe backup contains 2 status entries. Day 1 in it: 14/12/2026. Restoring will replace the current state on this device.\n\nCancel\nRestore and replace"
+    },
+    {
+      "name": "Clicking dialog text does not dismiss the confirmation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Restore replaces current state with the backup",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Restore confirmation toast is shown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Reset asks for explicit confirmation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Cancelling reset keeps all state",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Confirmed reset clears Day 1, entries and review ticks",
+      "ok": true,
+      "detail": "{'schemaVersion': 2, 'settings': {'day1Date': None, 'language': 'en', 'exerciseWindow': None, 'filter': 'all'}, 'entries': {}, 'reviewChecks': {}}"
+    },
+    {
+      "name": "After reset the app returns to onboarding in English",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Fresh start after reset works and is back on Day 1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Service worker is active and controlling the page",
+      "ok": true,
+      "detail": "{'active': True, 'controller': True, 'scope': 'http://127.0.0.1:8765/', 'cacheNames': ['healing-shell-966424062998'], 'cachedPaths': ['/', '/index.html', '/styles.css', '/manifest.webmanifest', '/js/app.js', '/js/i18n.js', '/js/plan.js', '/js/store.js', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/icon-maskable-512.png', '/icons/apple-touch-icon.png', '/patient_recovery_core_v1_1.json'], 'manifestHref': 'http://127.0.0.1:8765/manifest.webmanifest'}"
+    },
+    {
+      "name": "Service worker cache contains shell + plan JSON",
+      "ok": true,
+      "detail": "['/', '/index.html', '/styles.css', '/manifest.webmanifest', '/js/app.js', '/js/i18n.js', '/js/plan.js', '/js/store.js', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/icon-maskable-512.png', '/icons/apple-touch-icon.png', '/patient_recovery_core_v1_1.json']"
+    },
+    {
+      "name": "Active service worker caches under the derived shell version",
+      "ok": true,
+      "detail": "caches=['healing-shell-966424062998'], expected=['healing-shell-966424062998']"
+    },
+    {
+      "name": "Manifest is standalone, relative and theme-coloured",
+      "ok": true,
+      "detail": "{'display': 'standalone', 'start_url': './index.html', 'scope': './', 'theme_color': '#5b3fd6'}"
+    },
+    {
+      "name": "Manifest name and short_name are both 'HealingIM'",
+      "ok": true,
+      "detail": "name='HealingIM', short_name='HealingIM'"
+    },
+    {
+      "name": "Manifest icons: 192, 512 and 512 maskable",
+      "ok": true,
+      "detail": "[('192x192', 'any'), ('512x512', 'any'), ('512x512', 'maskable')]"
+    },
+    {
+      "name": "Icon icons/icon-192.png is served",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "Icon icons/icon-512.png is served",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "Icon icons/icon-maskable-512.png is served",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "Icon icons/apple-touch-icon.png is served",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "Icon icon-192.png: 192px, replaced (not the old heart+cross hash) and draws six white star tips around a violet hexagonal centre",
+      "ok": true,
+      "detail": "size=(192, 192), tipsWhite=True, center=(87, 55, 205), sha=fae26f968568f200"
+    },
+    {
+      "name": "Icon icon-512.png: 512px, replaced (not the old heart+cross hash) and draws six white star tips around a violet hexagonal centre",
+      "ok": true,
+      "detail": "size=(512, 512), tipsWhite=True, center=(87, 55, 205), sha=8d60fb3fe64bf0b9"
+    },
+    {
+      "name": "Icon icon-maskable-512.png: 512px, replaced (not the old heart+cross hash) and draws six white star tips around a violet hexagonal centre",
+      "ok": true,
+      "detail": "size=(512, 512), tipsWhite=True, center=(86, 54, 202), sha=b4b0b28ee22d4219"
+    },
+    {
+      "name": "Icon apple-touch-icon.png: 180px, replaced (not the old heart+cross hash) and draws six white star tips around a violet hexagonal centre",
+      "ok": true,
+      "detail": "size=(180, 180), tipsWhite=True, center=(87, 55, 205), sha=2cb33062c28270ef"
+    },
+    {
+      "name": "Maskable icon is full-bleed opaque and keeps the hexagram inside Android's 80% safe circle",
+      "ok": true,
+      "detail": "star radius=106.4px, safe radius=204.8px"
+    },
+    {
+      "name": "Apple touch icon is a full-bleed opaque 180px square (iOS applies its own mask)",
+      "ok": true,
+      "detail": "(180, 180)"
+    },
+    {
+      "name": "Standard icons keep the rounded-tile shape (transparent corners)",
+      "ok": true,
+      "detail": "(0, 0, 0, 0)"
+    },
+    {
+      "name": "index.html uses 'HealingIM' in title/meta and has no 'HealingPWA' left",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Boot-screen inline logo is the hexagram path, not the old heart+cross",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Served sw.js carries the derived cache version and the plan filename from plan.filename",
+      "ok": true,
+      "detail": "status=200, version='healing-shell-966424062998'"
+    },
+    {
+      "name": "Served js/app.js fetches the plan filename from plan.filename",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Served plan JSON is the active plan from plan.filename",
+      "ok": true,
+      "detail": "patient_recovery_core_v1_1.json"
+    },
+    {
+      "name": ".nojekyll is present in the repo and the built site",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Deploy workflow uses checkout/configure-pages/upload-pages-artifact/deploy-pages",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Deploy workflow builds the site with tools/prepare_site.py and uploads _site",
+      "ok": true,
+      "detail": "name: Deploy HealingPWA to GitHub Pages |  | on: |   push: |     branches: [\"main\"] |   workflow_dispatch: |  | permissions: |   contents: read |   pages: write |   id-token: write |  | concurrency: |   group: \"pages\" |   cancel"
+    },
+    {
+      "name": "Offline reload serves the cached shell and cached plan JSON",
+      "ok": true,
+      "detail": "tasks=8"
+    },
+    {
+      "name": "Temporary JSON injection changed the served plan copy only (repo plan untouched, app never writes it)",
+      "ok": true,
+      "detail": "served=4c73e5405bcb, repo=6873ce39ec14"
+    },
+    {
+      "name": "Injected medication appears without code change",
+      "ok": true,
+      "detail": "Test Medicine תרופת בדיקה\nPending\n09:30\n2 tablets\ntest purpose\nUntil day 5\nNot marked yet\nPending\nDone\nSkip\nMissed"
+    },
+    {
+      "name": "Injected medication shows its Hebrew name as secondary hint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Detailed exercise appears individually with minutes, time and instructions",
+      "ok": true,
+      "detail": "Test Shoulder Exercise\nPending\n11:00\n15 min\nWithin 08:00–20:00\n\nLift slowly and gently as a test.\n\nNot marked yet\nPending\nDone\nSkip\nMissed"
+    },
+    {
+      "name": "Detailed exercise replaces the generic fallback for today",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Injected plan yields 9 scheduled tasks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Injected medication can be marked with a timestamp",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Plan JSON restored byte-identical to the pre-test copy (served copy and repo plan)",
+      "ok": true,
+      "detail": "6873ce39ec1407ea6c764c80bfc51c69ba6d3506b1adf940514239706c36cf60 vs 6873ce39ec1407ea6c764c80bfc51c69ba6d3506b1adf940514239706c36cf60"
+    },
+    {
+      "name": "After JSON restore, injected items disappear again",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "History for the removed JSON item is kept in local state (additive merge)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Removed item's history is not counted in today's stats",
+      "ok": true,
+      "detail": "done=0"
+    },
+    {
+      "name": "Desktop page resized to 390px has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=-15px"
+    },
+    {
+      "name": "At 390px the sidebar is hidden and the mobile top bar + fixed bottom nav are shown",
+      "ok": true,
+      "detail": "{'present': True, 'fixed': True, 'bottomVisible': True, 'topVisible': True, 'sidebarHidden': True, 'count': 4, 'inside': True, 'labels': ['Today', 'Overview', 'Guidance', 'Settings']}"
+    },
+    {
+      "name": "All four bottom-nav items (Today, Overview, Guidance, Settings) fit the bar at >=44px",
+      "ok": true,
+      "detail": "{'present': True, 'fixed': True, 'bottomVisible': True, 'topVisible': True, 'sidebarHidden': True, 'count': 4, 'inside': True, 'labels': ['Today', 'Overview', 'Guidance', 'Settings']}"
+    },
+    {
+      "name": "At 390px no visible control is smaller than 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Phone: onboarding fits 412px without horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Phone: onboarding offers the one-tap 'Today is Day 1' action",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Phone: no desktop sidebar is rendered during onboarding",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Phone: after onboarding the top bar shows the day pill 'Day 1'",
+      "ok": true,
+      "detail": "Day 1"
+    },
+    {
+      "name": "Phone: top bar shows the 'HealingIM' wordmark next to the hexagram tile",
+      "ok": true,
+      "detail": "{'name': 'HealingIM', 'rule': 'evenodd', 'ms': 2}"
+    },
+    {
+      "name": "Phone: no 'HealingPWA' text anywhere on the dashboard",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Phone: sidebar hidden, sticky top bar and fixed bottom nav visible",
+      "ok": true,
+      "detail": "{'present': True, 'fixed': True, 'bottomVisible': True, 'topVisible': True, 'sidebarHidden': True, 'count': 4, 'inside': True, 'labels': ['Today', 'Overview', 'Guidance', 'Settings']}"
+    },
+    {
+      "name": "Phone: bottom nav has Today, Overview, Guidance, Settings, all >=44px and on screen",
+      "ok": true,
+      "detail": "{'present': True, 'fixed': True, 'bottomVisible': True, 'topVisible': True, 'sidebarHidden': True, 'count': 4, 'inside': True, 'labels': ['Today', 'Overview', 'Guidance', 'Settings']}"
+    },
+    {
+      "name": "Phone: 412px dashboard has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "Phone: reading order is hero -> Next up -> today's task list",
+      "ok": true,
+      "detail": "hero=69, nextup=511.25, tasks=785.484375"
+    },
+    {
+      "name": "Phone: Next up card is fully visible above the fold before scrolling",
+      "ok": true,
+      "detail": "nextup top=511.25"
+    },
+    {
+      "name": "Phone: every dashboard card spans the full column width (no shrink-to-fit cards)",
+      "ok": true,
+      "detail": "{'hero': 388, 'nextup': 388, 'tasks': 388, 'stats': 388, 'guidance': 388, 'main': 412}, expected card width 388"
+    },
+    {
+      "name": "Phone: no visible control smaller than 44px on the dashboard",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Phone: no Hebrew outside medication-name hints",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Phone: tapping Done on a medication marks it and shows the Jerusalem timestamp",
+      "ok": true,
+      "detail": "Marked: 15/12/2026 · 17:44"
+    },
+    {
+      "name": "Phone 412px: all four status buttons sit on ONE row in every task (Pending, Done, Skip, Missed), four equal columns, >=44px tall, icon above full untruncated label",
+      "ok": true,
+      "detail": "{'n': 4, 'cols': 4, 'labels': ['Pending', 'Done', 'Skip', 'Missed'], 'oneRow': True, 'topSpread': 0, 'minH': 44, 'minW': 66.5, 'equalWidth': True, 'order': True, 'inGroup': True, 'clipped': [], 'stacked': True, 'singleLine': True, 'groupRight': 373}"
+    },
+    {
+      "name": "Phone: tapping Done on the exercise marks it with a timestamp",
+      "ok": true,
+      "detail": "Marked: 15/12/2026 · 17:44"
+    },
+    {
+      "name": "Phone: stats update to 2 done / 6 pending",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Phone: Medication filter chip works by tap and keeps marks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Phone: All filter restores 8 tasks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Phone: bottom-nav Guidance scrolls the guidance card into view and marks the tab active",
+      "ok": true,
+      "detail": "top=72.0625, class=bottom-nav-btn is-active"
+    },
+    {
+      "name": "Phone: guidance controls are >=44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Phone: bottom-nav Overview scrolls the stats grid into view under the sticky bar",
+      "ok": true,
+      "detail": "top=72.40625"
+    },
+    {
+      "name": "Phone: bottom-nav Today returns to the Next-up card",
+      "ok": true,
+      "detail": "top=72.25"
+    },
+    {
+      "name": "Phone: bottom-nav Settings opens Settings with the install entry visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Phone: no visible control smaller than 44px on Settings",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Phone: 412px settings has no horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Phone: changing the exercise window saves on touch",
+      "ok": true,
+      "detail": "{'day1Date': '2026-12-15', 'language': 'en', 'exerciseWindow': {'start': '07:30', 'end': '19:30'}, 'filter': 'all'}"
+    },
+    {
+      "name": "Phone reload: marks, timestamps and the custom window persist",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Phone reload: dashboard returns to its home state with exactly one active bottom-nav tab and Next up visible",
+      "ok": true,
+      "detail": "Overview"
+    },
+    {
+      "name": "Phone 390px: no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0px, wide=['nextup-orb nextup-orb--one']"
+    },
+    {
+      "name": "Phone 390px: bottom nav still fits with four >=44px buttons",
+      "ok": true,
+      "detail": "{'present': True, 'fixed': True, 'bottomVisible': True, 'topVisible': True, 'sidebarHidden': True, 'count': 4, 'inside': True, 'labels': ['Today', 'Overview', 'Guidance', 'Settings']}"
+    },
+    {
+      "name": "Phone 390px: all four status buttons share ONE row in every task, equal widths, >=44px tall, full untruncated labels and within the card",
+      "ok": true,
+      "detail": "{'n': 4, 'cols': 4, 'labels': ['Pending', 'Done', 'Skip', 'Missed'], 'oneRow': True, 'topSpread': 0, 'minH': 44, 'minW': 61, 'equalWidth': True, 'order': True, 'inGroup': True, 'clipped': [], 'stacked': True, 'singleLine': True, 'groupRight': 351}"
+    },
+    {
+      "name": "Phone 390px: every task card has one status pill in the first row, flush against the card's right edge (right edge at the card edge), untruncated, no card overflow",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Phone 390px: meta row holds only time/dose/purpose; the 'Stop date unknown' warning is on its own line under the meta chips on all 7 medication cards, and the exercise card has none",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Phone 390px: 'Not marked yet' appears only on cards with no recorded marking timestamp; marked cards show 'Marked: …' only",
+      "ok": true,
+      "detail": "bad=[], marked=['exercise:daily', 'med:rokacet:08:00']"
+    },
+    {
+      "name": "Phone 390px: pills carry the status colour per state (Pending amber, Done green) and the active button stays highlighted",
+      "ok": true,
+      "detail": "[('exercise:daily', 'Done'), ('med:rokacet:08:00', 'Done'), ('med:optalgin:10:00', 'Pending'), ('med:rokacet:13:00', 'Pending'), ('med:optalgin:16:00', 'Pending'), ('med:celcox:18:00', 'Pending'), ('med:rokacet:20:00', 'Pending'), ('med:optalgin:22:00', 'Pending')]"
+    },
+    {
+      "name": "Phone 360px: no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0px, wide=['nextup-orb nextup-orb--one']"
+    },
+    {
+      "name": "Phone 360px: bottom nav still fits with four >=44px buttons",
+      "ok": true,
+      "detail": "{'present': True, 'fixed': True, 'bottomVisible': True, 'topVisible': True, 'sidebarHidden': True, 'count': 4, 'inside': True, 'labels': ['Today', 'Overview', 'Guidance', 'Settings']}"
+    },
+    {
+      "name": "Phone 360px: all four status buttons share ONE row in every task, equal widths, >=44px tall, full untruncated labels and within the card",
+      "ok": true,
+      "detail": "{'n': 4, 'cols': 4, 'labels': ['Pending', 'Done', 'Skip', 'Missed'], 'oneRow': True, 'topSpread': 0, 'minH': 44, 'minW': 53.5, 'equalWidth': True, 'order': True, 'inGroup': True, 'clipped': [], 'stacked': True, 'singleLine': True, 'groupRight': 321}"
+    },
+    {
+      "name": "Phone 360px: every task card has one status pill in the first row, flush against the card's right edge (right edge at the card edge), untruncated, no card overflow",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Phone 360px: meta row holds only time/dose/purpose; the 'Stop date unknown' warning is on its own line under the meta chips on all 7 medication cards, and the exercise card has none",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Phone 360px: 'Not marked yet' appears only on cards with no recorded marking timestamp; marked cards show 'Marked: …' only",
+      "ok": true,
+      "detail": "bad=[], marked=['exercise:daily', 'med:rokacet:08:00']"
+    },
+    {
+      "name": "Phone 360px: pills carry the status colour per state (Pending amber, Done green) and the active button stays highlighted",
+      "ok": true,
+      "detail": "[('exercise:daily', 'Done'), ('med:rokacet:08:00', 'Done'), ('med:optalgin:10:00', 'Pending'), ('med:rokacet:13:00', 'Pending'), ('med:optalgin:16:00', 'Pending'), ('med:celcox:18:00', 'Pending'), ('med:rokacet:20:00', 'Pending'), ('med:optalgin:22:00', 'Pending')]"
+    },
+    {
+      "name": "Phone 360px: no visible control smaller than 44px",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Temporary served-plan tweak (Clexane given a time) changed the served copy only; repo plan untouched",
+      "ok": true,
+      "detail": "served=f6a5f3595dec, repo=6873ce39ec14"
+    },
+    {
+      "name": "Phone 390px: scheduled medication with a known stop day shows NO warning badge, an 'Until day 4' badge on its own line under the meta chips, and the pill in the first row flush right",
+      "ok": true,
+      "detail": "{'id': 'med:clexane:09:00', 'rightGap': 0, 'rightGapToOuterEdge': 1, 'pillSameTopAsTitle': True, 'pillInFirstRow': True, 'metaKinds': ['time', 'dose', 'text'], 'metaText': '09:00 1 injection To prevent blood clots', 'stopText': 'Until day 4', 'warnCount': 0, 'untilCount': 1, 'stopBelowMeta': True, 'hasWarnAnywhere': False, 'badgeInsideCard': True}"
+    },
+    {
+      "name": "Phone 390px: the temporarily scheduled Clexane card leaves 'Needs confirmation' and 9 cards show with no horizontal overflow at 390px",
+      "ok": true,
+      "detail": "confirm='Needs confirmation\\n\\nThese entries are not scheduled automatically and are not counted in today’s tasks.\\n\\nPercocet פרקוסט', overflow=0"
+    },
+    {
+      "name": "Phone 360px: scheduled medication with a known stop day shows NO warning badge, an 'Until day 4' badge on its own line under the meta chips, and the pill in the first row flush right",
+      "ok": true,
+      "detail": "{'id': 'med:clexane:09:00', 'rightGap': 0, 'rightGapToOuterEdge': 1, 'pillSameTopAsTitle': True, 'pillInFirstRow': True, 'metaKinds': ['time', 'dose', 'text'], 'metaText': '09:00 1 injection To prevent blood clots', 'stopText': 'Until day 4', 'warnCount': 0, 'untilCount': 1, 'stopBelowMeta': True, 'hasWarnAnywhere': False, 'badgeInsideCard': True}"
+    },
+    {
+      "name": "Phone 360px: the temporarily scheduled Clexane card leaves 'Needs confirmation' and 9 cards show with no horizontal overflow at 360px",
+      "ok": true,
+      "detail": "confirm='Needs confirmation\\n\\nThese entries are not scheduled automatically and are not counted in today’s tasks.\\n\\nPercocet פרקוסט', overflow=0"
+    },
+    {
+      "name": "Served plan copy restored byte-identical after the 'Until day' card screenshots",
+      "ok": true,
+      "detail": "6873ce39ec14"
+    },
+    {
+      "name": "After restoring the served plan, the temporary Clexane card is gone again (8 tasks) and the repo plan is still untouched",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Phone: no console errors during the mobile run",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Phone: no failed network requests during the mobile run",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Install fallback: Today shows 'Add to Home Screen' guidance when beforeinstallprompt never fires",
+      "ok": true,
+      "detail": "Keep it close\n\nAdd to Home Screen\n\nTo install HealingIM on this phone, use your browser menu:\n\nOpen the browser menu (⋮ in Chrome, or the Share button in Safari).\nChoose “Add to Home Screen” or “Install app”, then confirm.\nNot now"
+    },
+    {
+      "name": "Install fallback: manual steps cover both Chrome (menu) and Safari (Share)",
+      "ok": true,
+      "detail": "Keep it close\n\nAdd to Home Screen\n\nTo install HealingIM on this phone, use your browser menu:\n\nOpen the browser menu (⋮ in Chrome, or the Share button in Safari).\nChoose “Add to Home Screen” or “Install app”, then confirm.\nNot now"
+    },
+    {
+      "name": "Install fallback: manual copy names 'HealingIM' and never 'HealingPWA'",
+      "ok": true,
+      "detail": "Keep it close\n\nAdd to Home Screen\n\nTo install HealingIM on this phone, use your browser menu:\n\nOpen the browser menu (⋮ in Chrome, or the Share button in Safari).\nChoose “Add to Home Screen” or “Insta"
+    },
+    {
+      "name": "Dismissing the install card hides it and stores the dismissal",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Install dismissal is remembered after reload (Today card stays hidden)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Settings keeps an install entry after dismissing Today, with manual steps",
+      "ok": true,
+      "detail": "Keep it close\n\nAdd to Home Screen\n\nTo install HealingIM on this phone, use your browser menu:\n\nOpen the browser menu (⋮ in Chrome, or the Share button in Safari).\nChoose “Add to Home Screen” or “Install app”, then confirm."
+    },
+    {
+      "name": "beforeinstallprompt is deferred with preventDefault",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Install card switches to the native prompt copy and 'Install app' button",
+      "ok": true,
+      "detail": "Keep it close\n\nInstall HealingIM\n\nAdd HealingIM to your home screen for one-tap access and offline use.\n\nInstall app\nNot now"
+    },
+    {
+      "name": "Accepted install: the native prompt() is called exactly once",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Accepted install: toast confirms and the Today card is replaced",
+      "ok": true,
+      "detail": "Install accepted. Check your home screen for HealingIM."
+    },
+    {
+      "name": "Accepted install: Settings shows 'Installation started'",
+      "ok": true,
+      "detail": "Installation started\n\nCheck your home screen for HealingIM. If nothing appears, add it from your browser menu."
+    },
+    {
+      "name": "Dismissed install: toast says it can be installed later from Settings",
+      "ok": true,
+      "detail": "No problem. You can install HealingIM later from Settings."
+    },
+    {
+      "name": "Dismissed install: Today card hides and the dismissal is stored",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Dismissed install: Settings falls back to manual 'Add to Home Screen' steps",
+      "ok": true,
+      "detail": "Keep it close\n\nAdd to Home Screen\n\nTo install HealingIM on this phone, use your browser menu:\n\nOpen the browser menu (⋮ in Chrome, or the Share button in Safari).\nChoose “Add to Home Screen” or “Install app”, then confirm."
+    },
+    {
+      "name": "appinstalled shows the installed state in Settings",
+      "ok": true,
+      "detail": "HealingIM is installed\n\nOpen it from your home screen whenever you need it."
+    },
+    {
+      "name": "appinstalled shows a confirmation toast",
+      "ok": true,
+      "detail": "HealingIM was installed on this device."
+    },
+    {
+      "name": "Install flow: 'HealingPWA' never appears as UI text in any install state",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Install flow: no console errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "v1 state migrates to schemaVersion 2 without losing entries",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "Migrated v1 settings and review tick are carried over",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Migrated state is used by the UI (Day 6, marks, tick, window)",
+      "ok": true,
+      "detail": "Hello, Day 6"
+    },
+    {
+      "name": "Legacy v1 key is kept as a safety copy after migration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "No console errors during online run",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "No uncaught page errors during the whole run",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "No online network request failures",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "No Hebrew outside allowed hints at the end",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Final plan JSON hash equals original",
+      "ok": true,
+      "detail": "6873ce39ec1407ea6c764c80bfc51c69ba6d3506b1adf940514239706c36cf60 vs 6873ce39ec1407ea6c764c80bfc51c69ba6d3506b1adf940514239706c36cf60"
+    },
+    {
+      "name": "Served plan copy is byte-identical to the original too",
+      "ok": true,
+      "detail": "6873ce39ec1407ea6c764c80bfc51c69ba6d3506b1adf940514239706c36cf60 vs 6873ce39ec1407ea6c764c80bfc51c69ba6d3506b1adf940514239706c36cf60"
+    },
+    {
+      "name": "Repo sources (sw.js, js/app.js, js/plan.js, index.html, styles.css, manifest, plan.filename) are unchanged after the whole run",
+      "ok": true,
+      "detail": "{}"
+    },
+    {
+      "name": "Discharge-sheet photos (2) are untouched",
+      "ok": true,
+      "detail": "count=2"
+    }
+  ],
+  "screenshots": [
+    "01-onboarding.png",
+    "02-dashboard-day1.png",
+    "03-dashboard-day1-full.png",
+    "04-filter-medication.png",
+    "05-filter-exercise.png",
+    "06-tasks-marked.png",
+    "07-dashboard-marked-full.png",
+    "08-settings.png",
+    "09-settings-saved.png",
+    "10-dashboard-day2-custom-window.png",
+    "10b-dashboard-day2-full.png",
+    "11-guidance.png",
+    "12-restore-dialog.png",
+    "13-reset-dialog.png",
+    "14-json-driven.png",
+    "14b-json-driven-full.png",
+    "15-after-json-restore.png",
+    "16-mobile-390.png",
+    "17-mobile-onboarding.png",
+    "18-mobile-today.png",
+    "18b-mobile-today-full.png",
+    "19-mobile-tasks-marked.png",
+    "19b-mobile-guidance.png",
+    "20-mobile-settings.png",
+    "26-mobile-390-med-warning.png",
+    "28-mobile-390-exercise.png",
+    "20c-mobile-390.png",
+    "26-mobile-360-med-warning.png",
+    "28-mobile-360-exercise.png",
+    "20b-mobile-360.png",
+    "27-mobile-390-med-until.png",
+    "27-mobile-360-med-until.png",
+    "21-install-fallback.png",
+    "22-install-settings-manual.png",
+    "23a-install-prompt-ready.png",
+    "23-install-accepted.png",
+    "24-install-dismissed-settings.png",
+    "25-install-installed.png"
+  ],
+  "planSha256Before": "6873ce39ec1407ea6c764c80bfc51c69ba6d3506b1adf940514239706c36cf60",
+  "photoHashesBefore": {
+    "WhatsApp Image 2026-12-14 at 3.02.07 PM.jpeg": "99e1f9791d83ec8f5568c71db780694e60cc6d7fe09aabcfc26de6426eada266",
+    "WhatsApp Image 2026-12-14 at 3.02.15 PM.jpeg": "492cc557f9f720b09032368abab7696cc0075e27e4f02873d1ed77a0d4f53104"
+  },
+  "build": {
+    "returncode": 0,
+    "stdout": [
+      "prepared C:\\Users\\B. Marcus\\source\\repos\\HealingPWA\\_site",
+      "  plan.filename -> patient_recovery_core_v1_1.json",
+      "  shell cache   -> healing-shell-966424062998",
+      "  json copied   -> patient_recovery_core_v1_1.json",
+      "  shell files   -> 12",
+      "  rewritten     -> sw.js, js/app.js"
+    ],
+    "stderr": ""
+  },
+  "servedSite": {
+    "dir": "C:\\Users\\B. Marcus\\source\\repos\\HealingPWA\\_site",
+    "planFilename": "patient_recovery_core_v1_1.json",
+    "derivedCacheVersion": "healing-shell-966424062998",
+    "repoSwSha256": "c4daf245cc1ab702057062c4adffefc9891316c9fe459fea4d8500295d4de204",
+    "builtSwSha256": "c81886d7a4f8780f0b9f8bc266adbc58d9022beabc37dfcc58c30e8645c4ff89",
+    "rootJsonFiles": [
+      "patient_recovery_core_v1_1.json"
+    ]
+  },
+  "jerusalemToday": "2026-12-15",
+  "browserTimezone": "Pacific/Kiritimati",
+  "deviceLocalDate": "2026-12-16",
+  "deviceDateDiffersFromJerusalem": true,
+  "day1Tasks": [
+    "med:rokacet:08:00",
+    "exercise:daily",
+    "med:optalgin:10:00",
+    "med:rokacet:13:00",
+    "med:optalgin:16:00",
+    "med:celcox:18:00",
+    "med:rokacet:20:00",
+    "med:optalgin:22:00"
+  ],
+  "cardLayoutDesktop": [
+    {
+      "id": "med:rokacet:08:00",
+      "type": "medication",
+      "statusText": "Pending",
+      "pillCount": 1,
+      "cardLeft": 318,
+      "cardRight": 953.34,
+      "cardTop": 712.56,
+      "cardBottom": 910.94,
+      "innerRight": 952.34,
+      "pillLeft": 865.05,
+      "pillRight": 952.34,
+      "pillTop": 728.56,
+      "pillBottom": 759.95,
+      "rightGap": 0,
+      "rightGapToOuterEdge": 1,
+      "iconTop": 728.56,
+      "nameTop": 728.56,
+      "headTop": 728.56,
+      "headBottom": 759.95,
+      "metaTop": 766.95,
+      "metaBottom": 794.34,
+      "pillSameTopAsTitle": true,
+      "pillInFirstRow": true,
+      "pillInsideCard": true,
+      "pillClipped": false,
+      "nameClipped": false,
+      "metaKinds": [
+        "time",
+        "dose",
+        "text"
+      ],
+      "metaText": "08:00 1 tablet For pain",
+      "metaHasStopInfo": false,
+      "metaHasPill": false,
+      "hasWarnAnywhere": true,
+      "stopPresent": true,
+      "stopBelowMeta": true,
+      "stopText": "Stop date unknown",
+      "warnCount": 1,
+      "untilCount": 0,
+      "warnVisible": true,
+      "warnBelowMeta": true,
+      "warnInsideCard": true,
+      "badgeInsideCard": true,
+      "badgeHeight": 23.59,
+      "badgeText": "Stop date unknown",
+      "markText": "Not marked yet",
+      "cardOverflowX": 0,
+      "viewportOverflow": -15
+    },
+    {
+      "id": "exercise:daily",
+      "type": "exercise",
+      "statusText": "Pending",
+      "pillCount": 1,
+      "cardLeft": 318,
+      "cardRight": 953.34,
+      "cardTop": 921.94,
+      "cardBottom": 1119.38,
+      "innerRight": 952.34,
+      "pillLeft": 865.05,
+      "pillRight": 952.34,
+      "pillTop": 937.94,
+      "pillBottom": 969.33,
+      "rightGap": 0,
+      "rightGapToOuterEdge": 1,
+      "iconTop": 937.94,
+      "nameTop": 937.94,
+      "headTop": 937.94,
+      "headBottom": 969.33,
+      "metaTop": 976.33,
+      "metaBottom": 1002.45,
+      "pillSameTopAsTitle": true,
+      "pillInFirstRow": true,
+      "pillInsideCard": true,
+      "pillClipped": false,
+      "nameClipped": false,
+      "metaKinds": [
+        "time",
+        "pill"
+      ],
+      "metaText": "08:00–20:00 60 min",
+      "metaHasStopInfo": false,
+      "metaHasPill": false,
+      "hasWarnAnywhere": false,
+      "stopPresent": false,
+      "stopBelowMeta": null,
+      "stopText": "",
+      "warnCount": 0,
+      "untilCount": 0,
+      "warnVisible": false,
+      "warnBelowMeta": null,
+      "warnInsideCard": null,
+      "badgeInsideCard": null,
+      "badgeHeight": null,
+      "badgeText": "",
+      "markText": "Not marked yet",
+      "cardOverflowX": 0,
+      "viewportOverflow": -15
+    },
+    {
+      "id": "med:optalgin:10:00",
+      "type": "medication",
+      "statusText": "Pending",
+      "pillCount": 1,
+      "cardLeft": 318,
+      "cardRight": 953.34,
+      "cardTop": 1130.38,
+      "cardBottom": 1328.75,
+      "innerRight": 952.34,
+      "pillLeft": 865.05,
+      "pillRight": 952.34,
+      "pillTop": 1146.38,
+      "pillBottom": 1177.77,
+      "rightGap": 0,
+      "rightGapToOuterEdge": 1,
+      "iconTop": 1146.38,
+      "nameTop": 1146.38,
+      "headTop": 1146.38,
+      "headBottom": 1177.77,
+      "metaTop": 1184.77,
+      "metaBottom": 1212.16,
+      "pillSameTopAsTitle": true,
+      "pillInFirstRow": true,
+      "pillInsideCard": true,
+      "pillClipped": false,
+      "nameClipped": false,
+      "metaKinds": [
+        "time",
+        "dose",
+        "text"
+      ],
+      "metaText": "10:00 40 drops For pain",
+      "metaHasStopInfo": false,
+      "metaHasPill": false,
+      "hasWarnAnywhere": true,
+      "stopPresent": true,
+      "stopBelowMeta": true,
+      "stopText": "Stop date unknown",
+      "warnCount": 1,
+      "untilCount": 0,
+      "warnVisible": true,
+      "warnBelowMeta": true,
+      "warnInsideCard": true,
+      "badgeInsideCard": true,
+      "badgeHeight": 23.59,
+      "badgeText": "Stop date unknown",
+      "markText": "Not marked yet",
+      "cardOverflowX": 0,
+      "viewportOverflow": -15
+    },
+    {
+      "id": "med:rokacet:13:00",
+      "type": "medication",
+      "statusText": "Pending",
+      "pillCount": 1,
+      "cardLeft": 318,
+      "cardRight": 953.34,
+      "cardTop": 1339.75,
+      "cardBottom": 1538.13,
+      "innerRight": 952.34,
+      "pillLeft": 865.05,
+      "pillRight": 952.34,
+      "pillTop": 1355.75,
+      "pillBottom": 1387.14,
+      "rightGap": 0,
+      "rightGapToOuterEdge": 1,
+      "iconTop": 1355.75,
+      "nameTop": 1355.75,
+      "headTop": 1355.75,
+      "headBottom": 1387.14,
+      "metaTop": 1394.14,
+      "metaBottom": 1421.53,
+      "pillSameTopAsTitle": true,
+      "pillInFirstRow": true,
+      "pillInsideCard": true,
+      "pillClipped": false,
+      "nameClipped": false,
+      "metaKinds": [
+        "time",
+        "dose",
+        "text"
+      ],
+      "metaText": "13:00 1 tablet For pain",
+      "metaHasStopInfo": false,
+      "metaHasPill": false,
+      "hasWarnAnywhere": true,
+      "stopPresent": true,
+      "stopBelowMeta": true,
+      "stopText": "Stop date unknown",
+      "warnCount": 1,
+      "untilCount": 0,
+      "warnVisible": true,
+      "warnBelowMeta": true,
+      "warnInsideCard": true,
+      "badgeInsideCard": true,
+      "badgeHeight": 23.59,
+      "badgeText": "Stop date unknown",
+      "markText": "Not marked yet",
+      "cardOverflowX": 0,
+      "viewportOverflow": -15
+    },
+    {
+      "id": "med:optalgin:16:00",
+      "type": "medication",
+      "statusText": "Pending",
+      "pillCount": 1,
+      "cardLeft": 318,
+      "cardRight": 953.34,
+      "cardTop": 1549.13,
+      "cardBottom": 1747.5,
+      "innerRight": 952.34,
+      "pillLeft": 865.05,
+      "pillRight": 952.34,
+      "pillTop": 1565.13,
+      "pillBottom": 1596.52,
+      "rightGap": 0,
+      "rightGapToOuterEdge": 1,
+      "iconTop": 1565.13,
+      "nameTop": 1565.13,
+      "headTop": 1565.13,
+      "headBottom": 1596.52,
+      "metaTop": 1603.52,
+      "metaBottom": 1630.91,
+      "pillSameTopAsTitle": true,
+      "pillInFirstRow": true,
+      "pillInsideCard": true,
+      "pillClipped": false,
+      "nameClipped": false,
+      "metaKinds": [
+        "time",
+        "dose",
+        "text"
+      ],
+      "metaText": "16:00 40 drops For pain",
+      "metaHasStopInfo": false,
+      "metaHasPill": false,
+      "hasWarnAnywhere": true,
+      "stopPresent": true,
+      "stopBelowMeta": true,
+      "stopText": "Stop date unknown",
+      "warnCount": 1,
+      "untilCount": 0,
+      "warnVisible": true,
+      "warnBelowMeta": true,
+      "warnInsideCard": true,
+      "badgeInsideCard": true,
+      "badgeHeight": 23.59,
+      "badgeText": "Stop date unknown",
+      "markText": "Not marked yet",
+      "cardOverflowX": 0,
+      "viewportOverflow": -15
+    },
+    {
+      "id": "med:celcox:18:00",
+      "type": "medication",
+      "statusText": "Pending",
+      "pillCount": 1,
+      "cardLeft": 318,
+      "cardRight": 953.34,
+      "cardTop": 1758.5,
+      "cardBottom": 1956.88,
+      "innerRight": 952.34,
+      "pillLeft": 865.05,
+      "pillRight": 952.34,
+      "pillTop": 1774.5,
+      "pillBottom": 1805.89,
+      "rightGap": 0,
+      "rightGapToOuterEdge": 1,
+      "iconTop": 1774.5,
+      "nameTop": 1774.5,
+      "headTop": 1774.5,
+      "headBottom": 1805.89,
+      "metaTop": 1812.89,
+      "metaBottom": 1840.28,
+      "pillSameTopAsTitle": true,
+      "pillInFirstRow": true,
+      "pillInsideCard": true,
+      "pillClipped": false,
+      "nameClipped": false,
+      "metaKinds": [
+        "time",
+        "dose",
+        "text"
+      ],
+      "metaText": "18:00 1 tablet For pain",
+      "metaHasStopInfo": false,
+      "metaHasPill": false,
+      "hasWarnAnywhere": true,
+      "stopPresent": true,
+      "stopBelowMeta": true,
+      "stopText": "Stop date unknown",
+      "warnCount": 1,
+      "untilCount": 0,
+      "warnVisible": true,
+      "warnBelowMeta": true,
+      "warnInsideCard": true,
+      "badgeInsideCard": true,
+      "badgeHeight": 23.59,
+      "badgeText": "Stop date unknown",
+      "markText": "Not marked yet",
+      "cardOverflowX": 0,
+      "viewportOverflow": -15
+    },
+    {
+      "id": "med:rokacet:20:00",
+      "type": "medication",
+      "statusText": "Pending",
+      "pillCount": 1,
+      "cardLeft": 318,
+      "cardRight": 953.34,
+      "cardTop": 1967.88,
+      "cardBottom": 2166.25,
+      "innerRight": 952.34,
+      "pillLeft": 865.05,
+      "pillRight": 952.34,
+      "pillTop": 1983.88,
+      "pillBottom": 2015.27,
+      "rightGap": 0,
+      "rightGapToOuterEdge": 1,
+      "iconTop": 1983.88,
+      "nameTop": 1983.88,
+      "headTop": 1983.88,
+      "headBottom": 2015.27,
+      "metaTop": 2022.27,
+      "metaBottom": 2049.66,
+      "pillSameTopAsTitle": true,
+      "pillInFirstRow": true,
+      "pillInsideCard": true,
+      "pillClipped": false,
+      "nameClipped": false,
+      "metaKinds": [
+        "time",
+        "dose",
+        "text"
+      ],
+      "metaText": "20:00 1 tablet For pain",
+      "metaHasStopInfo": false,
+      "metaHasPill": false,
+      "hasWarnAnywhere": true,
+      "stopPresent": true,
+      "stopBelowMeta": true,
+      "stopText": "Stop date unknown",
+      "warnCount": 1,
+      "untilCount": 0,
+      "warnVisible": true,
+      "warnBelowMeta": true,
+      "warnInsideCard": true,
+      "badgeInsideCard": true,
+      "badgeHeight": 23.59,
+      "badgeText": "Stop date unknown",
+      "markText": "Not marked yet",
+      "cardOverflowX": 0,
+      "viewportOverflow": -15
+    },
+    {
+      "id": "med:optalgin:22:00",
+      "type": "medication",
+      "statusText": "Pending",
+      "pillCount": 1,
+      "cardLeft": 318,
+      "cardRight": 953.34,
+      "cardTop": 2177.25,
+      "cardBottom": 2375.63,
+      "innerRight": 952.34,
+      "pillLeft": 865.05,
+      "pillRight": 952.34,
+      "pillTop": 2193.25,
+      "pillBottom": 2224.64,
+      "rightGap": 0,
+      "rightGapToOuterEdge": 1,
+      "iconTop": 2193.25,
+      "nameTop": 2193.25,
+      "headTop": 2193.25,
+      "headBottom": 2224.64,
+      "metaTop": 2231.64,
+      "metaBottom": 2259.03,
+      "pillSameTopAsTitle": true,
+      "pillInFirstRow": true,
+      "pillInsideCard": true,
+      "pillClipped": false,
+      "nameClipped": false,
+      "metaKinds": [
+        "time",
+        "dose",
+        "text"
+      ],
+      "metaText": "22:00 40 drops For pain",
+      "metaHasStopInfo": false,
+      "metaHasPill": false,
+      "hasWarnAnywhere": true,
+      "stopPresent": true,
+      "stopBelowMeta": true,
+      "stopText": "Stop date unknown",
+      "warnCount": 1,
+      "untilCount": 0,
+      "warnVisible": true,
+      "warnBelowMeta": true,
+      "warnInsideCard": true,
+      "badgeInsideCard": true,
+      "badgeHeight": 23.59,
+      "badgeText": "Stop date unknown",
+      "markText": "Not marked yet",
+      "cardOverflowX": 0,
+      "viewportOverflow": -15
+    }
+  ],
+  "medicationMarkedText": "Marked: 15/12/2026 · 17:43",
+  "exerciseMarkedText": "Marked: 15/12/2026 · 17:43",
+  "nextUpAtCheck": {
+    "nowJerusalem": "17:43",
+    "nextTime": "18:00",
+    "nextName": "Celcox סלקוקס"
+  },
+  "pwa": {
+    "active": true,
+    "controller": true,
+    "scope": "http://127.0.0.1:8765/",
+    "cacheNames": [
+      "healing-shell-966424062998"
+    ],
+    "cachedPaths": [
+      "/",
+      "/index.html",
+      "/styles.css",
+      "/manifest.webmanifest",
+      "/js/app.js",
+      "/js/i18n.js",
+      "/js/plan.js",
+      "/js/store.js",
+      "/icons/icon-192.png",
+      "/icons/icon-512.png",
+      "/icons/icon-maskable-512.png",
+      "/icons/apple-touch-icon.png",
+      "/patient_recovery_core_v1_1.json"
+    ],
+    "manifestHref": "http://127.0.0.1:8765/manifest.webmanifest"
+  },
+  "manifest": {
+    "id": "./index.html",
+    "name": "HealingIM",
+    "short_name": "HealingIM",
+    "description": "A private, offline-capable recovery companion: where you are, and what is next.",
+    "lang": "en",
+    "dir": "ltr",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "portrait-primary",
+    "background_color": "#f1eef9",
+    "theme_color": "#5b3fd6",
+    "categories": [
+      "health",
+      "lifestyle",
+      "medical"
+    ],
+    "icons": [
+      {
+        "src": "./icons/icon-192.png",
+        "sizes": "192x192",
+        "type": "image/png",
+        "purpose": "any"
+      },
+      {
+        "src": "./icons/icon-512.png",
+        "sizes": "512x512",
+        "type": "image/png",
+        "purpose": "any"
+      },
+      {
+        "src": "./icons/icon-maskable-512.png",
+        "sizes": "512x512",
+        "type": "image/png",
+        "purpose": "maskable"
+      }
+    ]
+  },
+  "iconChecks": {
+    "icons/icon-192.png": {
+      "size": [
+        192,
+        192
+      ],
+      "expected": [
+        192,
+        192
+      ],
+      "tipsWhite": true,
+      "center": [
+        87,
+        55,
+        205
+      ],
+      "sha": "fae26f968568f200c1d1ab07533527150e2cd308f7de145d1aa508fd6006bb66"
+    },
+    "icons/icon-512.png": {
+      "size": [
+        512,
+        512
+      ],
+      "expected": [
+        512,
+        512
+      ],
+      "tipsWhite": true,
+      "center": [
+        87,
+        55,
+        205
+      ],
+      "sha": "8d60fb3fe64bf0b9e3f2ddc2707ac4179464b8199dc527560100e2a3812f165b"
+    },
+    "icons/icon-maskable-512.png": {
+      "size": [
+        512,
+        512
+      ],
+      "expected": [
+        512,
+        512
+      ],
+      "tipsWhite": true,
+      "center": [
+        86,
+        54,
+        202
+      ],
+      "sha": "b4b0b28ee22d42198555d7b318828022d6a4fa82da9806192fe14d95848d2536"
+    },
+    "icons/apple-touch-icon.png": {
+      "size": [
+        180,
+        180
+      ],
+      "expected": [
+        180,
+        180
+      ],
+      "tipsWhite": true,
+      "center": [
+        87,
+        55,
+        205
+      ],
+      "sha": "2cb33062c28270ef4209d9e18eff402a3c890ec94c0c704787294ce6d0bf4344"
+    }
+  },
+  "offlineConsoleNotes": [],
+  "planSha256After": "6873ce39ec1407ea6c764c80bfc51c69ba6d3506b1adf940514239706c36cf60",
+  "servedPlanSha256After": "6873ce39ec1407ea6c764c80bfc51c69ba6d3506b1adf940514239706c36cf60",
+  "planSha256Injected": "4c73e5405bcb5eb87c9b79da95428acece2679333fb333c2e50544c77b9bdad4",
+  "statusRow412": {
+    "n": 4,
+    "cols": 4,
+    "labels": [
+      "Pending",
+      "Done",
+      "Skip",
+      "Missed"
+    ],
+    "oneRow": true,
+    "topSpread": 0,
+    "minH": 44,
+    "minW": 66.5,
+    "equalWidth": true,
+    "order": true,
+    "inGroup": true,
+    "clipped": [],
+    "stacked": true,
+    "singleLine": true,
+    "groupRight": 373
+  },
+  "statusRow390": {
+    "n": 4,
+    "cols": 4,
+    "labels": [
+      "Pending",
+      "Done",
+      "Skip",
+      "Missed"
+    ],
+    "oneRow": true,
+    "topSpread": 0,
+    "minH": 44,
+    "minW": 61,
+    "equalWidth": true,
+    "order": true,
+    "inGroup": true,
+    "clipped": [],
+    "stacked": true,
+    "singleLine": true,
+    "groupRight": 351
+  },
+  "cardLayout390": [
+    {
+      "id": "exercise:daily",
+      "type": "exercise",
+      "statusText": "Done",
+      "pillCount": 1,
+      "cardLeft": 27,
+      "cardRight": 363,
+      "cardTop": 991.67,
+      "cardBottom": 1242.11,
+      "innerRight": 362,
+      "pillLeft": 297.3,
+      "pillRight": 362,
+      "pillTop": 1005.67,
+      "pillBottom": 1034.34,
+      "rightGap": 0,
+      "rightGapToOuterEdge": 1,
+      "iconTop": 1005.67,
+      "nameTop": 1005.67,
+      "headTop": 1005.67,
+      "headBottom": 1034.34,
+      "metaTop": 1041.34,
+      "metaBottom": 1067.47,
+      "pillSameTopAsTitle": true,
+      "pillInFirstRow": true,
+      "pillInsideCard": true,
+      "pillClipped": false,
+      "nameClipped": false,
+      "metaKinds": [
+        "time",
+        "pill"
+      ],
+      "metaText": "07:30–19:30 60 min",
+      "metaHasStopInfo": false,
+      "metaHasPill": false,
+      "hasWarnAnywhere": false,
+      "stopPresent": false,
+      "stopBelowMeta": null,
+      "stopText": "",
+      "warnCount": 0,
+      "untilCount": 0,
+      "warnVisible": false,
+      "warnBelowMeta": null,
+      "warnInsideCard": null,
+      "badgeInsideCard": null,
+      "badgeHeight": null,
+      "badgeText": "",
+      "markText": "Marked: 15/12/2026 · 17:44",
+      "cardOverflowX": 0,
+      "viewportOverflow": 0
+    },
+    {
+      "id": "med:rokacet:08:00",
+      "type": "medication",
+      "statusText": "Done",
+      "pillCount": 1,
+      "cardLeft": 27,
+      "cardRight": 363,
+      "cardTop": 1253.11,
+      "cardBottom": 1483.56,
+      "innerRight": 362,
+      "pillLeft": 297.3,
+      "pillRight": 362,
+      "pillTop": 1267.11,
+      "pillBottom": 1295.78,
+      "rightGap": 0,
+      "rightGapToOuterEdge": 1,
+      "iconTop": 1267.11,
+      "nameTop": 1267.11,
+      "headTop": 1267.11,
+      "headBottom": 1295.78,
+      "metaTop": 1302.78,
+      "metaBottom": 1330.17,
+      "pillSameTopAsTitle": true,
+      "pillInFirstRow": true,
+      "pillInsideCard": true,
+      "pillClipped": false,
+      "nameClipped": false,
+      "metaKinds": [
+        "time",
+        "dose",
+        "text"
+      ],
+      "metaText": "08:00 1 tablet For pain",
+      "metaHasStopInfo": false,
+      "metaHasPill": false,
+      "hasWarnAnywhere": true,
+      "stopPresent": true,
+      "stopBelowMeta": true,
+      "stopText": "Stop date unknown",
+      "warnCount": 1,
+      "untilCount": 0,
+      "warnVisible": true,
+      "warnBelowMeta": true,
+      "warnInsideCard": true,
+      "badgeInsideCard": true,
+      "badgeHeight": 23.59,
+      "badgeText": "Stop date unknown",
+      "markText": "Marked: 15/12/2026 · 17:44",
+      "cardOverflowX": 0,
+      "viewportOverflow": 0
+    },
+    {
+      "id": "med:optalgin:10:00",
+      "type": "medication",
+      "statusText": "Pending",
+      "pillCount": 1,
+      "cardLeft": 27,
+      "cardRight": 363,
+      "cardTop": 1494.56,
+      "cardBottom": 1717.02,
+      "innerRight": 362,
+      "pillLeft": 281.63,
+      "pillRight": 362,
+      "pillTop": 1508.56,
+      "pillBottom": 1537.23,
+      "rightGap": 0,
+      "rightGapToOuterEdge": 1,
+      "iconTop": 1508.56,
+      "nameTop": 1508.56,
+      "headTop": 1508.56,
+      "headBottom": 1537.23,
+      "metaTop": 1544.23,
+      "metaBottom": 1571.63,
+      "pillSameTopAsTitle": true,
+      "pillInFirstRow": true,
+      "pillInsideCard": true,
+      "pillClipped": false,
+      "nameClipped": false,
+      "metaKinds": [
+        "time",
+        "dose",
+        "text"
+      ],
+      "metaText": "10:00 40 drops For pain",
+      "metaHasStopInfo": false,
+      "metaHasPill": false,
+      "hasWarnAnywhere": true,
+      "stopPresent": true,
+      "stopBelowMeta": true,
+      "stopText": "Stop date unknown",
+      "warnCount": 1,
+      "untilCount": 0,
+      "warnVisible": true,
+      "warnBelowMeta": true,
+      "warnInsideCard": true,
+      "badgeInsideCard": true,
+      "badgeHeight": 23.59,
+      "badgeText": "Stop date unknown",
+      "markText": "Not marked yet",
+      "cardOverflowX": 0,
+      "viewportOverflow": 0
+    },
+    {
+      "id": "med:rokacet:13:00",
+      "type": "medication",
+      "statusText": "Pending",
+      "pillCount": 1,
+      "cardLeft": 27,
+      "cardRight": 363,
+      "cardTop": 1728.02,
+      "cardBottom": 1950.47,
+      "innerRight": 362,
+      "pillLeft": 281.63,
+      "pillRight": 362,
+      "pillTop": 1742.02,
+      "pillBottom": 1770.69,
+      "rightGap": 0,
+      "rightGapToOuterEdge": 1,
+      "iconTop": 1742.02,
+      "nameTop": 1742.02,
+      "headTop": 1742.02,
+      "headBottom": 1770.69,
+      "metaTop": 1777.69,
+      "metaBottom": 1805.08,
+      "pillSameTopAsTitle": true,
+      "pillInFirstRow": true,
+      "pillInsideCard": true,
+      "pillClipped": false,
+      "nameClipped": false,
+      "metaKinds": [
+        "time",
+        "dose",
+        "text"
+      ],
+      "metaText": "13:00 1 tablet For pain",
+      "metaHasStopInfo": false,
+      "metaHasPill": false,
+      "hasWarnAnywhere": true,
+      "stopPresent": true,
+      "stopBelowMeta": true,
+      "stopText": "Stop date unknown",
+      "warnCount": 1,
+      "untilCount": 0,
+      "warnVisible": true,
+      "warnBelowMeta": true,
+      "warnInsideCard": true,
+      "badgeInsideCard": true,
+      "badgeHeight": 23.59,
+      "badgeText": "Stop date unknown",
+      "markText": "Not marked yet",
+      "cardOverflowX": 0,
+      "viewportOverflow": 0
+    },
+    {
+      "id": "med:optalgin:16:00",
+      "type": "medication",
+      "statusText": "Pending",
+      "pillCount": 1,
+      "cardLeft": 27,
+      "cardRight": 363,
+      "cardTop": 1961.47,
+      "cardBottom": 2183.92,
+      "innerRight": 362,
+      "pillLeft": 281.63,
+      "pillRight": 362,
+      "pillTop": 1975.47,
+      "pillBottom": 2004.14,
+      "rightGap": 0,
+      "rightGapToOuterEdge": 1,
+      "iconTop": 1975.47,
+      "nameTop": 1975.47,
+      "headTop": 1975.47,
+      "headBottom": 2004.14,
+      "metaTop": 2011.14,
+      "metaBottom": 2038.53,
+      "pillSameTopAsTitle": true,
+      "pillInFirstRow": true,
+      "pillInsideCard": true,
+      "pillClipped": false,
+      "nameClipped": false,
+      "metaKinds": [
+        "time",
+        "dose",
+        "text"
+      ],
+      "metaText": "16:00 40 drops For pain",
+      "metaHasStopInfo": false,
+      "metaHasPill": false,
+      "hasWarnAnywhere": true,
+      "stopPresent": true,
+      "stopBelowMeta": true,
+      "stopText": "Stop date unknown",
+      "warnCount": 1,
+      "untilCount": 0,
+      "warnVisible": true,
+      "warnBelowMeta": true,
+      "warnInsideCard": true,
+      "badgeInsideCard": true,
+      "badgeHeight": 23.59,
+      "badgeText": "Stop date unknown",
+      "markText": "Not marked yet",
+      "cardOverflowX": 0,
+      "viewportOverflow": 0
+    },
+    {
+      "id": "med:celcox:18:00",
+      "type": "medication",
+      "statusText": "Pending",
+      "pillCount": 1,
+      "cardLeft": 27,
+      "cardRight": 363,
+      "cardTop": 2194.92,
+      "cardBottom": 2417.38,
+      "innerRight": 362,
+      "pillLeft": 281.63,
+      "pillRight": 362,
+      "pillTop": 2208.92,
+      "pillBottom": 2237.59,
+      "rightGap": 0,
+      "rightGapToOuterEdge": 1,
+      "iconTop": 2208.92,
+      "nameTop": 2208.92,
+      "headTop": 2208.92,
+      "headBottom": 2237.59,
+      "metaTop": 2244.59,
+      "metaBottom": 2271.98,
+      "pillSameTopAsTitle": true,
+      "pillInFirstRow": true,
+      "pillInsideCard": true,
+      "pillClipped": false,
+      "nameClipped": false,
+      "metaKinds": [
+        "time",
+        "dose",
+        "text"
+      ],
+      "metaText": "18:00 1 tablet For pain",
+      "metaHasStopInfo": false,
+      "metaHasPill": false,
+      "hasWarnAnywhere": true,
+      "stopPresent": true,
+      "stopBelowMeta": true,
+      "stopText": "Stop date unknown",
+      "warnCount": 1,
+      "untilCount": 0,
+      "warnVisible": true,
+      "warnBelowMeta": true,
+      "warnInsideCard": true,
+      "badgeInsideCard": true,
+      "badgeHeight": 23.59,
+      "badgeText": "Stop date unknown",
+      "markText": "Not marked yet",
+      "cardOverflowX": 0,
+      "viewportOverflow": 0
+    },
+    {
+      "id": "med:rokacet:20:00",
+      "type": "medication",
+      "statusText": "Pending",
+      "pillCount": 1,
+      "cardLeft": 27,
+      "cardRight": 363,
+      "cardTop": 2428.38,
+      "cardBottom": 2650.83,
+      "innerRight": 362,
+      "pillLeft": 281.63,
+      "pillRight": 362,
+      "pillTop": 2442.38,
+      "pillBottom": 2471.05,
+      "rightGap": 0,
+      "rightGapToOuterEdge": 1,
+      "iconTop": 2442.38,
+      "nameTop": 2442.38,
+      "headTop": 2442.38,
+      "headBottom": 2471.05,
+      "metaTop": 2478.05,
+      "metaBottom": 2505.44,
+      "pillSameTopAsTitle": true,
+      "pillInFirstRow": true,
+      "pillInsideCard": true,
+      "pillClipped": false,
+      "nameClipped": false,
+      "metaKinds": [
+        "time",
+        "dose",
+        "text"
+      ],
+      "metaText": "20:00 1 tablet For pain",
+      "metaHasStopInfo": false,
+      "metaHasPill": false,
+      "hasWarnAnywhere": true,
+      "stopPresent": true,
+      "stopBelowMeta": true,
+      "stopText": "Stop date unknown",
+      "warnCount": 1,
+      "untilCount": 0,
+      "warnVisible": true,
+      "warnBelowMeta": true,
+      "warnInsideCard": true,
+      "badgeInsideCard": true,
+      "badgeHeight": 23.59,
+      "badgeText": "Stop date unknown",
+      "markText": "Not marked yet",
+      "cardOverflowX": 0,
+      "viewportOverflow": 0
+    },
+    {
+      "id": "med:optalgin:22:00",
+      "type": "medication",
+      "statusText": "Pending",
+      "pillCount": 1,
+      "cardLeft": 27,
+      "cardRight": 363,
+      "cardTop": 2661.83,
+      "cardBottom": 2884.28,
+      "innerRight": 362,
+      "pillLeft": 281.63,
+      "pillRight": 362,
+      "pillTop": 2675.83,
+      "pillBottom": 2704.5,
+      "rightGap": 0,
+      "rightGapToOuterEdge": 1,
+      "iconTop": 2675.83,
+      "nameTop": 2675.83,
+      "headTop": 2675.83,
+      "headBottom": 2704.5,
+      "metaTop": 2711.5,
+      "metaBottom": 2738.89,
+      "pillSameTopAsTitle": true,
+      "pillInFirstRow": true,
+      "pillInsideCard": true,
+      "pillClipped": false,
+      "nameClipped": false,
+      "metaKinds": [
+        "time",
+        "dose",
+        "text"
+      ],
+      "metaText": "22:00 40 drops For pain",
+      "metaHasStopInfo": false,
+      "metaHasPill": false,
+      "hasWarnAnywhere": true,
+      "stopPresent": true,
+      "stopBelowMeta": true,
+      "stopText": "Stop date unknown",
+      "warnCount": 1,
+      "untilCount": 0,
+      "warnVisible": true,
+      "warnBelowMeta": true,
+      "warnInsideCard": true,
+      "badgeInsideCard": true,
+      "badgeHeight": 23.59,
+      "badgeText": "Stop date unknown",
+      "markText": "Not marked yet",
+      "cardOverflowX": 0,
+      "viewportOverflow": 0
+    }
+  ],
+  "statusRow360": {
+    "n": 4,
+    "cols": 4,
+    "labels": [
+      "Pending",
+      "Done",
+      "Skip",
+      "Missed"
+    ],
+    "oneRow": true,
+    "topSpread": 0,
+    "minH": 44,
+    "minW": 53.5,
+    "equalWidth": true,
+    "order": true,
+    "inGroup": true,
+    "clipped": [],
+    "stacked": true,
+    "singleLine": true,
+    "groupRight": 321
+  },
+  "cardLayout360": [
+    {
+      "id": "exercise:daily",
+      "type": "exercise",
+      "statusText": "Done",
+      "pillCount": 1,
+      "cardLeft": 27,
+      "cardRight": 333,
+      "cardTop": 273.81,
+      "cardBottom": 524.25,
+      "innerRight": 332,
+      "pillLeft": 267.3,
+      "pillRight": 332,
+      "pillTop": 287.81,
+      "pillBottom": 316.48,
+      "rightGap": 0,
+      "rightGapToOuterEdge": 1,
+      "iconTop": 287.81,
+      "nameTop": 287.81,
+      "headTop": 287.81,
+      "headBottom": 316.48,
+      "metaTop": 323.48,
+      "metaBottom": 349.61,
+      "pillSameTopAsTitle": true,
+      "pillInFirstRow": true,
+      "pillInsideCard": true,
+      "pillClipped": false,
+      "nameClipped": false,
+      "metaKinds": [
+        "time",
+        "pill"
+      ],
+      "metaText": "07:30–19:30 60 min",
+      "metaHasStopInfo": false,
+      "metaHasPill": false,
+      "hasWarnAnywhere": false,
+      "stopPresent": false,
+      "stopBelowMeta": null,
+      "stopText": "",
+      "warnCount": 0,
+      "untilCount": 0,
+      "warnVisible": false,
+      "warnBelowMeta": null,
+      "warnInsideCard": null,
+      "badgeInsideCard": null,
+      "badgeHeight": null,
+      "badgeText": "",
+      "markText": "Marked: 15/12/2026 · 17:44",
+      "cardOverflowX": 0,
+      "viewportOverflow": 0
+    },
+    {
+      "id": "med:rokacet:08:00",
+      "type": "medication",
+      "statusText": "Done",
+      "pillCount": 1,
+      "cardLeft": 27,
+      "cardRight": 333,
+      "cardTop": 535.25,
+      "cardBottom": 765.7,
+      "innerRight": 332,
+      "pillLeft": 267.3,
+      "pillRight": 332,
+      "pillTop": 549.25,
+      "pillBottom": 577.92,
+      "rightGap": 0,
+      "rightGapToOuterEdge": 1,
+      "iconTop": 549.25,
+      "nameTop": 549.25,
+      "headTop": 549.25,
+      "headBottom": 577.92,
+      "metaTop": 584.92,
+      "metaBottom": 612.31,
+      "pillSameTopAsTitle": true,
+      "pillInFirstRow": true,
+      "pillInsideCard": true,
+      "pillClipped": false,
+      "nameClipped": false,
+      "metaKinds": [
+        "time",
+        "dose",
+        "text"
+      ],
+      "metaText": "08:00 1 tablet For pain",
+      "metaHasStopInfo": false,
+      "metaHasPill": false,
+      "hasWarnAnywhere": true,
+      "stopPresent": true,
+      "stopBelowMeta": true,
+      "stopText": "Stop date unknown",
+      "warnCount": 1,
+      "untilCount": 0,
+      "warnVisible": true,
+      "warnBelowMeta": true,
+      "warnInsideCard": true,
+      "badgeInsideCard": true,
+      "badgeHeight": 23.59,
+      "badgeText": "Stop date unknown",
+      "markText": "Marked: 15/12/2026 · 17:44",
+      "cardOverflowX": 0,
+      "viewportOverflow": 0
+    },
+    {
+      "id": "med:optalgin:10:00",
+      "type": "medication",
+      "statusText": "Pending",
+      "pillCount": 1,
+      "cardLeft": 27,
+      "cardRight": 333,
+      "cardTop": 776.7,
+      "cardBottom": 999.16,
+      "innerRight": 332,
+      "pillLeft": 251.63,
+      "pillRight": 332,
+      "pillTop": 790.7,
+      "pillBottom": 819.38,
+      "rightGap": 0,
+      "rightGapToOuterEdge": 1,
+      "iconTop": 790.7,
+      "nameTop": 790.7,
+      "headTop": 790.7,
+      "headBottom": 819.38,
+      "metaTop": 826.38,
+      "metaBottom": 853.77,
+      "pillSameTopAsTitle": true,
+      "pillInFirstRow": true,
+      "pillInsideCard": true,
+      "pillClipped": false,
+      "nameClipped": false,
+      "metaKinds": [
+        "time",
+        "dose",
+        "text"
+      ],
+      "metaText": "10:00 40 drops For pain",
+      "metaHasStopInfo": false,
+      "metaHasPill": false,
+      "hasWarnAnywhere": true,
+      "stopPresent": true,
+      "stopBelowMeta": true,
+      "stopText": "Stop date unknown",
+      "warnCount": 1,
+      "untilCount": 0,
+      "warnVisible": true,
+      "warnBelowMeta": true,
+      "warnInsideCard": true,
+      "badgeInsideCard": true,
+      "badgeHeight": 23.59,
+      "badgeText": "Stop date unknown",
+      "markText": "Not marked yet",
+      "cardOverflowX": 0,
+      "viewportOverflow": 0
+    },
+    {
+      "id": "med:rokacet:13:00",
+      "type": "medication",
+      "statusText": "Pending",
+      "pillCount": 1,
+      "cardLeft": 27,
+      "cardRight": 333,
+      "cardTop": 1010.16,
+      "cardBottom": 1244.44,
+      "innerRight": 332,
+      "pillLeft": 251.63,
+      "pillRight": 332,
+      "pillTop": 1024.16,
+      "pillBottom": 1052.83,
+      "rightGap": 0,
+      "rightGapToOuterEdge": 1,
+      "iconTop": 1024.16,
+      "nameTop": 1024.16,
+      "headTop": 1024.16,
+      "headBottom": 1064.66,
+      "metaTop": 1071.66,
+      "metaBottom": 1099.05,
+      "pillSameTopAsTitle": true,
+      "pillInFirstRow": true,
+      "pillInsideCard": true,
+      "pillClipped": false,
+      "nameClipped": false,
+      "metaKinds": [
+        "time",
+        "dose",
+        "text"
+      ],
+      "metaText": "13:00 1 tablet For pain",
+      "metaHasStopInfo": false,
+      "metaHasPill": false,
+      "hasWarnAnywhere": true,
+      "stopPresent": true,
+      "stopBelowMeta": true,
+      "stopText": "Stop date unknown",
+      "warnCount": 1,
+      "untilCount": 0,
+      "warnVisible": true,
+      "warnBelowMeta": true,
+      "warnInsideCard": true,
+      "badgeInsideCard": true,
+      "badgeHeight": 23.59,
+      "badgeText": "Stop date unknown",
+      "markText": "Not marked yet",
+      "cardOverflowX": 0,
+      "viewportOverflow": 0
+    },
+    {
+      "id": "med:optalgin:16:00",
+      "type": "medication",
+      "statusText": "Pending",
+      "pillCount": 1,
+      "cardLeft": 27,
+      "cardRight": 333,
+      "cardTop": 1255.44,
+      "cardBottom": 1477.89,
+      "innerRight": 332,
+      "pillLeft": 251.63,
+      "pillRight": 332,
+      "pillTop": 1269.44,
+      "pillBottom": 1298.11,
+      "rightGap": 0,
+      "rightGapToOuterEdge": 1,
+      "iconTop": 1269.44,
+      "nameTop": 1269.44,
+      "headTop": 1269.44,
+      "headBottom": 1298.11,
+      "metaTop": 1305.11,
+      "metaBottom": 1332.5,
+      "pillSameTopAsTitle": true,
+      "pillInFirstRow": true,
+      "pillInsideCard": true,
+      "pillClipped": false,
+      "nameClipped": false,
+      "metaKinds": [
+        "time",
+        "dose",
+        "text"
+      ],
+      "metaText": "16:00 40 drops For pain",
+      "metaHasStopInfo": false,
+      "metaHasPill": false,
+      "hasWarnAnywhere": true,
+      "stopPresent": true,
+      "stopBelowMeta": true,
+      "stopText": "Stop date unknown",
+      "warnCount": 1,
+      "untilCount": 0,
+      "warnVisible": true,
+      "warnBelowMeta": true,
+      "warnInsideCard": true,
+      "badgeInsideCard": true,
+      "badgeHeight": 23.59,
+      "badgeText": "Stop date unknown",
+      "markText": "Not marked yet",
+      "cardOverflowX": 0,
+      "viewportOverflow": 0
+    },
+    {
+      "id": "med:celcox:18:00",
+      "type": "medication",
+      "statusText": "Pending",
+      "pillCount": 1,
+      "cardLeft": 27,
+      "cardRight": 333,
+      "cardTop": 1488.89,
+      "cardBottom": 1711.34,
+      "innerRight": 332,
+      "pillLeft": 251.63,
+      "pillRight": 332,
+      "pillTop": 1502.89,
+      "pillBottom": 1531.56,
+      "rightGap": 0,
+      "rightGapToOuterEdge": 1,
+      "iconTop": 1502.89,
+      "nameTop": 1502.89,
+      "headTop": 1502.89,
+      "headBottom": 1531.56,
+      "metaTop": 1538.56,
+      "metaBottom": 1565.95,
+      "pillSameTopAsTitle": true,
+      "pillInFirstRow": true,
+      "pillInsideCard": true,
+      "pillClipped": false,
+      "nameClipped": false,
+      "metaKinds": [
+        "time",
+        "dose",
+        "text"
+      ],
+      "metaText": "18:00 1 tablet For pain",
+      "metaHasStopInfo": false,
+      "metaHasPill": false,
+      "hasWarnAnywhere": true,
+      "stopPresent": true,
+      "stopBelowMeta": true,
+      "stopText": "Stop date unknown",
+      "warnCount": 1,
+      "untilCount": 0,
+      "warnVisible": true,
+      "warnBelowMeta": true,
+      "warnInsideCard": true,
+      "badgeInsideCard": true,
+      "badgeHeight": 23.59,
+      "badgeText": "Stop date unknown",
+      "markText": "Not marked yet",
+      "cardOverflowX": 0,
+      "viewportOverflow": 0
+    },
+    {
+      "id": "med:rokacet:20:00",
+      "type": "medication",
+      "statusText": "Pending",
+      "pillCount": 1,
+      "cardLeft": 27,
+      "cardRight": 333,
+      "cardTop": 1722.34,
+      "cardBottom": 1956.63,
+      "innerRight": 332,
+      "pillLeft": 251.63,
+      "pillRight": 332,
+      "pillTop": 1736.34,
+      "pillBottom": 1765.02,
+      "rightGap": 0,
+      "rightGapToOuterEdge": 1,
+      "iconTop": 1736.34,
+      "nameTop": 1736.34,
+      "headTop": 1736.34,
+      "headBottom": 1776.84,
+      "metaTop": 1783.84,
+      "metaBottom": 1811.23,
+      "pillSameTopAsTitle": true,
+      "pillInFirstRow": true,
+      "pillInsideCard": true,
+      "pillClipped": false,
+      "nameClipped": false,
+      "metaKinds": [
+        "time",
+        "dose",
+        "text"
+      ],
+      "metaText": "20:00 1 tablet For pain",
+      "metaHasStopInfo": false,
+      "metaHasPill": false,
+      "hasWarnAnywhere": true,
+      "stopPresent": true,
+      "stopBelowMeta": true,
+      "stopText": "Stop date unknown",
+      "warnCount": 1,
+      "untilCount": 0,
+      "warnVisible": true,
+      "warnBelowMeta": true,
+      "warnInsideCard": true,
+      "badgeInsideCard": true,
+      "badgeHeight": 23.59,
+      "badgeText": "Stop date unknown",
+      "markText": "Not marked yet",
+      "cardOverflowX": 0,
+      "viewportOverflow": 0
+    },
+    {
+      "id": "med:optalgin:22:00",
+      "type": "medication",
+      "statusText": "Pending",
+      "pillCount": 1,
+      "cardLeft": 27,
+      "cardRight": 333,
+      "cardTop": 1967.63,
+      "cardBottom": 2190.08,
+      "innerRight": 332,
+      "pillLeft": 251.63,
+      "pillRight": 332,
+      "pillTop": 1981.63,
+      "pillBottom": 2010.3,
+      "rightGap": 0,
+      "rightGapToOuterEdge": 1,
+      "iconTop": 1981.63,
+      "nameTop": 1981.63,
+      "headTop": 1981.63,
+      "headBottom": 2010.3,
+      "metaTop": 2017.3,
+      "metaBottom": 2044.69,
+      "pillSameTopAsTitle": true,
+      "pillInFirstRow": true,
+      "pillInsideCard": true,
+      "pillClipped": false,
+      "nameClipped": false,
+      "metaKinds": [
+        "time",
+        "dose",
+        "text"
+      ],
+      "metaText": "22:00 40 drops For pain",
+      "metaHasStopInfo": false,
+      "metaHasPill": false,
+      "hasWarnAnywhere": true,
+      "stopPresent": true,
+      "stopBelowMeta": true,
+      "stopText": "Stop date unknown",
+      "warnCount": 1,
+      "untilCount": 0,
+      "warnVisible": true,
+      "warnBelowMeta": true,
+      "warnInsideCard": true,
+      "badgeInsideCard": true,
+      "badgeHeight": 23.59,
+      "badgeText": "Stop date unknown",
+      "markText": "Not marked yet",
+      "cardOverflowX": 0,
+      "viewportOverflow": 0
+    }
+  ],
+  "mobileConsoleErrors": [],
+  "mobileRequestFailures": [],
+  "installConsoleErrors": [],
+  "onlineConsoleErrors": [],
+  "pageErrors": [],
+  "onlineRequestFailures": [],
+  "servedPlanSha256Final": "6873ce39ec1407ea6c764c80bfc51c69ba6d3506b1adf940514239706c36cf60",
+  "planSha256Final": "6873ce39ec1407ea6c764c80bfc51c69ba6d3506b1adf940514239706c36cf60",
+  "photoHashesAfter": {
+    "WhatsApp Image 2026-12-14 at 3.02.07 PM.jpeg": "99e1f9791d83ec8f5568c71db780694e60cc6d7fe09aabcfc26de6426eada266",
+    "WhatsApp Image 2026-12-14 at 3.02.15 PM.jpeg": "492cc557f9f720b09032368abab7696cc0075e27e4f02873d1ed77a0d4f53104"
+  },
+  "finishedAt": "2026-12-15T17:44:29.961429+02:00",
+  "passed": true
+}
