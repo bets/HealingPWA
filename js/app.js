@@ -567,8 +567,6 @@ function renderNextUp(day, dateKey, nowMinutes) {
       : t('nextUp.nothingTitle');
     const body = hasTasks ? t('nextUp.emptyBody') : t('nextUp.nothingBody');
     return `<aside class="nextup-card card" id="today" aria-labelledby="nextup-title">
-      <div class="nextup-orb nextup-orb--one" aria-hidden="true"></div>
-      <div class="nextup-orb nextup-orb--two" aria-hidden="true"></div>
       <div class="nextup-head"><span class="nextup-kicker" id="nextup-title">${icon('spark', 16)}<span>${esc(t('nextUp.title'))}</span></span></div>
       <div class="nextup-empty">
         <div class="nextup-empty-icon">${icon(hasTasks ? 'check' : 'calendar', 26)}</div>
@@ -598,8 +596,6 @@ function renderNextUp(day, dateKey, nowMinutes) {
     : task.timeLabel;
 
   return `<aside class="nextup-card card" id="today" aria-labelledby="nextup-title">
-    <div class="nextup-orb nextup-orb--one" aria-hidden="true"></div>
-    <div class="nextup-orb nextup-orb--two" aria-hidden="true"></div>
     <div class="nextup-head">
       <span class="nextup-kicker" id="nextup-title">${icon('clock', 16)}<span>${esc(t('nextUp.title'))}</span></span>
       <span class="nextup-type">${esc(t(`type.${task.type}`))}</span>

@@ -1356,30 +1356,8 @@ p {
   overflow: hidden;
   color: #fff;
   border: 0;
-  background: linear-gradient(150deg, #6c47e8 0%, #5837d0 46%, #3c24a6 100%);
-  box-shadow: 0 18px 40px rgba(74, 47, 194, 0.28);
-}
-
-.nextup-orb {
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.nextup-orb--one {
-  top: -74px;
-  inset-inline-end: -56px;
-  width: 190px;
-  height: 190px;
-  background: rgba(255, 255, 255, 0.1);
-}
-
-.nextup-orb--two {
-  bottom: -58px;
-  inset-inline-start: -34px;
-  width: 138px;
-  height: 138px;
-  background: rgba(255, 122, 89, 0.28);
+  background: linear-gradient(170deg, #5f41d9 0%, #5233c2 100%);
+  box-shadow: 0 12px 28px rgba(74, 47, 194, 0.2);
 }
 
 .nextup-head {
