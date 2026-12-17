@@ -1,0 +1,323 @@
+{
+  "checks": [
+    {
+      "name": "Medication ids and their order are unchanged (no renamed/removed medication)",
+      "ok": true,
+      "detail": "['rokacet', 'optalgin', 'celcox', 'percocet', 'nexium', 'laxadine', 'clexane', 'eliquis']"
+    },
+    {
+      "name": "Only Nexium and Eliquis medication objects changed; the other 6 are deep-equal to HEAD",
+      "ok": true,
+      "detail": "['eliquis', 'nexium']"
+    },
+    {
+      "name": "Nexium: 08:10 daily, days 1–28 (start 1, duration 28, end 28), concrete times, no ambiguous phases",
+      "ok": true,
+      "detail": "{\"times\": [\"08:10\"], \"start_day\": 1, \"duration_days\": 28, \"end_day\": 28, \"timing_as_written\": \"8:10am daily for the full 28 days\"}"
+    },
+    {
+      "name": "Eliquis: 08:00 and 20:00, starting day 5 for 24 days (start 5, duration 24, end 28)",
+      "ok": true,
+      "detail": "{\"times\": [\"08:00\", \"20:00\"], \"start_day\": 5, \"duration_days\": 24, \"end_day\": 28}"
+    },
+    {
+      "name": "Ids/time shapes of the other scheduled medicines are untouched (marks stay keyed to the same ids)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Review items: only the now-resolved 'nexium_frequency' question was removed; all other review items unchanged",
+      "ok": true,
+      "detail": "['percocet_switch', 'anticoagulant_transition', 'exercise', 'medication_reconciliation', 'pain_treatment_stop_days', 'laxadine_dose']"
+    },
+    {
+      "name": "Every other plan section (exercise, instructions, clinic, app_rules, activation, sources, policy) is unchanged",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "_site plan copy is the updated plan; plan.filename unchanged; derived cache version unchanged (shell untouched)",
+      "ok": true,
+      "detail": "152877ed2bec"
+    },
+    {
+      "name": "Existing user's Day 1 date is kept (today is Day 5)",
+      "ok": true,
+      "detail": "Hello, Day 5"
+    },
+    {
+      "name": "Every previously saved status entry is untouched after loading the updated plan (today + earlier days + obsolete item)",
+      "ok": true,
+      "detail": "{\"2026-12-17\": {\"med:rokacet:08:00\": {\"status\": \"completed\", \"markedAt\": \"2026-12-17T05:05:00.000Z\"}, \"med:optalgin:10:00\": {\"status\": \"skipped\", \"markedAt\": \"2026-12-17T07:30:00.000Z\"}, \"med:celcox:18:00\": {\"status\": \"missed\", \"markedAt\": \"2026-12-17T15:20:00.000Z\"}, \"exercise:daily\": {\"status\": \"completed\", \"markedAt\": \"2026-12-17T06:10:00.000Z\"}}, \"2026-12-14\": {\"med:rokacet:13:00\": {\"status\": "
+    },
+    {
+      "name": "Seed timestamps were not rewritten (byte-identical markedAt values)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Review ticks (including the retired nexium_frequency tick) are still in localStorage, not deleted",
+      "ok": true,
+      "detail": "{\"percocet_switch\": {\"checked\": true, \"checkedAt\": \"2026-12-16T06:00:00.000Z\"}, \"exercise\": {\"checked\": true, \"checkedAt\": \"2026-12-16T06:05:00.000Z\"}, \"nexium_frequency\": {\"checked\": true, \"checkedAt\": \"2026-12-16T06:09:00.000Z\"}}"
+    },
+    {
+      "name": "Custom exercise window is kept (07:30–19:30)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Day 5: 11 tasks — the original 7 doses + exercise, plus Nexium 08:10 and Eliquis 08:00 & 20:00",
+      "ok": true,
+      "detail": "['exercise:daily', 'med:eliquis:08:00', 'med:rokacet:08:00', 'med:nexium:08:10', 'med:optalgin:10:00', 'med:rokacet:13:00', 'med:optalgin:16:00', 'med:celcox:18:00', 'med:eliquis:20:00', 'med:rokacet:20:00', 'med:optalgin:22:00']"
+    },
+    {
+      "name": "Eliquis 08:00 card: name, 1 tablet, 'To prevent blood clots', Pending, no warning badge, 'Until day 28' on the stop line",
+      "ok": true,
+      "detail": "Eliquis אליקוויס | Pending | 08:00 | 1 tablet | To prevent blood clots | Until day 28 | Not marked yet | Pending | Done | Skip | Missed"
+    },
+    {
+      "name": "Eliquis 20:00 card: same medication at 20:00, Pending, no warning badge, 'Until day 28'",
+      "ok": true,
+      "detail": "Eliquis אליקוויס | Pending | 20:00 | 1 tablet | To prevent blood clots | Until day 28 | Not marked yet | Pending | Done | Skip | Missed"
+    },
+    {
+      "name": "Nexium 08:10 card: 1 tablet, 'For acid suppression', Pending, no warning badge, 'Until day 28'",
+      "ok": true,
+      "detail": "Nexium נקסיום | Pending | 08:10 | 1 tablet | For acid suppression | Until day 28 | Not marked yet | Pending | Done | Skip | Missed"
+    },
+    {
+      "name": "Previously marked item med:rokacet:08:00 still shows its status (completed) and original timestamp",
+      "ok": true,
+      "detail": "class=task task--completed, mark='Marked: 17/12/2026 · 07:05', pill='Done', expected='Marked: 17/12/2026 · 07:05'"
+    },
+    {
+      "name": "Previously marked item med:optalgin:10:00 still shows its status (skipped) and original timestamp",
+      "ok": true,
+      "detail": "class=task task--skipped, mark='Marked: 17/12/2026 · 09:30', pill='Skipped', expected='Marked: 17/12/2026 · 09:30'"
+    },
+    {
+      "name": "Previously marked item med:celcox:18:00 still shows its status (missed) and original timestamp",
+      "ok": true,
+      "detail": "class=task task--missed, mark='Marked: 17/12/2026 · 17:20', pill='Missed', expected='Marked: 17/12/2026 · 17:20'"
+    },
+    {
+      "name": "Previously marked item exercise:daily still shows its status (completed) and original timestamp",
+      "ok": true,
+      "detail": "class=task task--completed, mark='Marked: 17/12/2026 · 08:10', pill='Done', expected='Marked: 17/12/2026 · 08:10'"
+    },
+    {
+      "name": "Day 5 stats include the preserved marks and the new pending doses: 2 done / 7 pending / 1 skipped / 1 missed",
+      "ok": true,
+      "detail": "{'done': '2', 'pending': '7', 'skipped': '1', 'missed': '1'}"
+    },
+    {
+      "name": "Needs confirmation on Day 5 lists Percocet only — Nexium is now scheduled and Clexane (days 1–4) has ended",
+      "ok": true,
+      "detail": "Needs confirmation\n\nThese entries are not scheduled automatically and are not counted in today’s tasks.\n\nPercocet פרקוסט\n1 tablet\nNot scheduled\n\nOnly instead of"
+    },
+    {
+      "name": "Guidance checklist now has 6 items and no longer asks the resolved Nexium frequency question",
+      "ok": true,
+      "detail": "['percocet_switch', 'anticoagulant_transition', 'exercise', 'medication_reconciliation', 'pain_treatment_stop_days', 'laxadine_dose']"
+    },
+    {
+      "name": "Previously ticked review items (percocet_switch, exercise) still show as ticked with their original timestamps",
+      "ok": true,
+      "detail": "want='Ticked: 16/12/2026 · 08:00'/'Ticked: 16/12/2026 · 08:05'; text='Confirm replacement dose schedule and when to stop Rokacet; do not schedule both automatically.\\nTicked: 16/12/2026 · 08:00\\nConfirm discharge date, exact injection and tablet times, and transition from Clexane to Eliquis; avoid unintended ov'"
+    },
+    {
+      "name": "No Hebrew outside allowed medication-name hints on Day 5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Phone 390px: no horizontal overflow with the updated plan",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "Day 1: hero shows 'Day 1'",
+      "ok": true,
+      "detail": "Hello, Day 1"
+    },
+    {
+      "name": "Day 1: 9 tasks (Nexium/Eliquis active only on their day ranges); needs-confirmation = Percocet, Clexane; no Nexium ambiguity",
+      "ok": true,
+      "detail": "n=9, missing=[], unexpected=[]; confirm='Needs confirmation\\n\\nThese entries are not scheduled automatically and are not counted in today’s tasks.\\n\\nPercocet פרקוסט'"
+    },
+    {
+      "name": "Day 1: saved entries, review ticks and Day 1 change stay additive (nothing deleted)",
+      "ok": true,
+      "detail": "entries_equal=True, reviews_equal=True"
+    },
+    {
+      "name": "Day 4: hero shows 'Day 4'",
+      "ok": true,
+      "detail": "Hello, Day 4"
+    },
+    {
+      "name": "Day 4: 9 tasks (Nexium/Eliquis active only on their day ranges); needs-confirmation = Percocet, Clexane; no Nexium ambiguity",
+      "ok": true,
+      "detail": "n=9, missing=[], unexpected=[]; confirm='Needs confirmation\\n\\nThese entries are not scheduled automatically and are not counted in today’s tasks.\\n\\nPercocet פרקוסט'"
+    },
+    {
+      "name": "Day 4: saved entries, review ticks and Day 1 change stay additive (nothing deleted)",
+      "ok": true,
+      "detail": "entries_equal=True, reviews_equal=True"
+    },
+    {
+      "name": "Day 5: hero shows 'Day 5'",
+      "ok": true,
+      "detail": "Hello, Day 5"
+    },
+    {
+      "name": "Day 5: 11 tasks (Nexium/Eliquis active only on their day ranges); needs-confirmation = Percocet; no Nexium ambiguity",
+      "ok": true,
+      "detail": "n=11, missing=[], unexpected=[]; confirm='Needs confirmation\\n\\nThese entries are not scheduled automatically and are not counted in today’s tasks.\\n\\nPercocet פרקוסט'"
+    },
+    {
+      "name": "Day 5: saved entries, review ticks and Day 1 change stay additive (nothing deleted)",
+      "ok": true,
+      "detail": "entries_equal=True, reviews_equal=True"
+    },
+    {
+      "name": "Day 28: hero shows 'Day 28'",
+      "ok": true,
+      "detail": "Hello, Day 28"
+    },
+    {
+      "name": "Day 28: 11 tasks (Nexium/Eliquis active only on their day ranges); needs-confirmation = Percocet; no Nexium ambiguity",
+      "ok": true,
+      "detail": "n=11, missing=[], unexpected=[]; confirm='Needs confirmation\\n\\nThese entries are not scheduled automatically and are not counted in today’s tasks.\\n\\nPercocet פרקוסט'"
+    },
+    {
+      "name": "Day 28: saved entries, review ticks and Day 1 change stay additive (nothing deleted)",
+      "ok": true,
+      "detail": "entries_equal=True, reviews_equal=True"
+    },
+    {
+      "name": "Day 29: hero shows 'Day 29'",
+      "ok": true,
+      "detail": "Hello, Day 29"
+    },
+    {
+      "name": "Day 29: 8 tasks (Nexium/Eliquis active only on their day ranges); needs-confirmation = Percocet; no Nexium ambiguity",
+      "ok": true,
+      "detail": "n=8, missing=[], unexpected=[]; confirm='Needs confirmation\\n\\nThese entries are not scheduled automatically and are not counted in today’s tasks.\\n\\nPercocet פרקוסט'"
+    },
+    {
+      "name": "Day 29: saved entries, review ticks and Day 1 change stay additive (nothing deleted)",
+      "ok": true,
+      "detail": "entries_equal=True, reviews_equal=True"
+    },
+    {
+      "name": "Back on Day 5: still 11 tasks and the preserved Done mark on Rokacet 08:00",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "No console or page errors during the mobile run",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Desktop 1280px: same 11 Day-5 tasks and no console errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Plan file hash changed by the update (new plan, repo-working-tree edit only, no commit)",
+      "ok": true,
+      "detail": "6873ce39ec14 -> 152877ed2bec"
+    },
+    {
+      "name": "No commit was made: HEAD is still 477ca62 and the plan edit is an uncommitted working-tree change",
+      "ok": true,
+      "detail": "['M patient_recovery_core_v1_1.json', '?? artifacts/29-plan-update-day5-tasks-390.png', '?? artifacts/29a-plan-update-eliquis-390.png', '?? artifacts/29b-plan-update-nexium-390.png', '?? artifacts/30-plan-update-guidance-390.png', '?? artifacts/31-plan-update-day-1-390.png', '?? artifacts/31-plan-update-day-29-390.png', '?? artifacts/32-plan-update-eliquis-390.png', '?? artifacts/33-plan-update-day5-desktop.png', '?? artifacts/plan-update-report.json']"
+    }
+  ],
+  "screenshots": [
+    "29a-plan-update-eliquis-390.png",
+    "29b-plan-update-nexium-390.png",
+    "29-plan-update-day5-tasks-390.png",
+    "30-plan-update-guidance-390.png",
+    "31-plan-update-day-1-390.png",
+    "31-plan-update-day-29-390.png",
+    "32-plan-update-eliquis-390.png",
+    "33-plan-update-day5-desktop.png"
+  ],
+  "planSha256Before": "6873ce39ec1407ea6c764c80bfc51c69ba6d3506b1adf940514239706c36cf60",
+  "planSha256After": "152877ed2bec34e77eb8d0dfe5f3583c32cc6c0270536fb6f8ccc569883b303c",
+  "seededEntries": {
+    "2026-12-17": {
+      "med:rokacet:08:00": {
+        "status": "completed",
+        "markedAt": "2026-12-17T05:05:00.000Z"
+      },
+      "med:optalgin:10:00": {
+        "status": "skipped",
+        "markedAt": "2026-12-17T07:30:00.000Z"
+      },
+      "med:celcox:18:00": {
+        "status": "missed",
+        "markedAt": "2026-12-17T15:20:00.000Z"
+      },
+      "exercise:daily": {
+        "status": "completed",
+        "markedAt": "2026-12-17T06:10:00.000Z"
+      }
+    },
+    "2026-12-14": {
+      "med:rokacet:13:00": {
+        "status": "completed",
+        "markedAt": "2026-12-14T10:02:00.000Z"
+      },
+      "med:removed_old_item:09:00": {
+        "status": "completed",
+        "markedAt": "2026-12-14T06:00:00.000Z"
+      }
+    }
+  },
+  "seededReviewChecks": {
+    "percocet_switch": {
+      "checked": true,
+      "checkedAt": "2026-12-16T06:00:00.000Z"
+    },
+    "exercise": {
+      "checked": true,
+      "checkedAt": "2026-12-16T06:05:00.000Z"
+    },
+    "nexium_frequency": {
+      "checked": true,
+      "checkedAt": "2026-12-16T06:09:00.000Z"
+    }
+  },
+  "day5Tasks": [
+    "exercise:daily",
+    "med:eliquis:08:00",
+    "med:rokacet:08:00",
+    "med:nexium:08:10",
+    "med:optalgin:10:00",
+    "med:rokacet:13:00",
+    "med:optalgin:16:00",
+    "med:celcox:18:00",
+    "med:eliquis:20:00",
+    "med:rokacet:20:00",
+    "med:optalgin:22:00"
+  ],
+  "consoleErrors": [],
+  "gitStatus": [
+    "M patient_recovery_core_v1_1.json",
+    "?? artifacts/29-plan-update-day5-tasks-390.png",
+    "?? artifacts/29a-plan-update-eliquis-390.png",
+    "?? artifacts/29b-plan-update-nexium-390.png",
+    "?? artifacts/30-plan-update-guidance-390.png",
+    "?? artifacts/31-plan-update-day-1-390.png",
+    "?? artifacts/31-plan-update-day-29-390.png",
+    "?? artifacts/32-plan-update-eliquis-390.png",
+    "?? artifacts/33-plan-update-day5-desktop.png",
+    "?? artifacts/plan-update-report.json"
+  ],
+  "passed": true,
+  "finishedAt": "2026-12-17T12:35:40.812789+02:00"
+}

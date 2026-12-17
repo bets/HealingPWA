@@ -1,0 +1,292 @@
+{
+  "checks": [
+    {
+      "name": "Before changing: today is Day 4 with 9 tasks (7 doses + Nexium 08:10 + daily movement)",
+      "ok": true,
+      "detail": "Hello, Day 4 / 9"
+    },
+    {
+      "name": "Before changing: the 4 marks made today are stored under today's calendar date with timestamps",
+      "ok": true,
+      "detail": "['exercise:daily', 'med:nexium:08:10', 'med:optalgin:16:00', 'med:rokacet:08:00']"
+    },
+    {
+      "name": "Before changing: history from the 3 earlier days is stored (8 entries on 3 dates) and stats are 3 done / 5 pending / 1 skipped / 0 missed",
+      "ok": true,
+      "detail": "{'done': '3', 'pending': '5', 'skipped': '1', 'missed': '0'}"
+    },
+    {
+      "name": "After changing Day 1 to yesterday: hero shows Day 2 and the task card heading shows Day 2",
+      "ok": true,
+      "detail": "Hello, Day 2"
+    },
+    {
+      "name": "Changing Day 1 did NOT move, merge or rewrite any stored entry (all 4 calendar dates byte-identical)",
+      "ok": true,
+      "detail": "{\"equal\": true}"
+    },
+    {
+      "name": "Changing Day 1 kept the review ticks, the custom exercise window and the new Day 1 date",
+      "ok": true,
+      "detail": "{\"day1Date\": \"2026-12-16\", \"language\": \"en\", \"exerciseWindow\": {\"start\": \"07:30\", \"end\": \"19:30\"}, \"filter\": \"all\"}"
+    },
+    {
+      "name": "Today's 4 marks still show on today's cards with the exact same status and timestamps after the Day 1 change",
+      "ok": true,
+      "detail": "{'med:rokacet:08:00': 'Marked: 17/12/2026 · 12:50', 'exercise:daily': 'Marked: 17/12/2026 · 12:50', 'med:optalgin:16:00': 'Marked: 17/12/2026 · 12:50', 'med:nexium:08:10': 'Marked: 17/12/2026 · 12:50'}"
+    },
+    {
+      "name": "Day 2 derives 9 tasks and the same stats (3 done / 5 pending / 1 skipped / 0 missed)",
+      "ok": true,
+      "detail": "9 {'done': '3', 'pending': '5', 'skipped': '1', 'missed': '0'}"
+    },
+    {
+      "name": "History for the earlier 3 days is still stored even though one date is now before the new Day 1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Last 7 days re-derives from the new Day 1: today shows 33% (3 of 9) and the date now before Day 1 shows '—'",
+      "ok": true,
+      "detail": "today='33% Thu 17', first='— Fri 11'"
+    },
+    {
+      "name": "After reload: still Day 2 with the 4 marks/timestamps and untouched stored entries",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Mobile 390px after the Day 1 change: day pill reads 'Day 2', no horizontal overflow",
+      "ok": true,
+      "detail": "Day 2"
+    },
+    {
+      "name": "After setting Day 1 to 4 days ago (today = Day 5): 11 tasks including Eliquis 08:00 & 20:00, still no data loss",
+      "ok": true,
+      "detail": "Hello, Day 5; tasks=['exercise:daily', 'med:celcox:18:00', 'med:eliquis:08:00', 'med:eliquis:20:00', 'med:nexium:08:10', 'med:optalgin:10:00', 'med:optalgin:16:00', 'med:optalgin:22:00', 'med:rokacet:08:00', 'med:rokacet:13:00', 'med:rokacet:20:00']"
+    },
+    {
+      "name": "On Day 5 the marks made earlier today are still on today's cards (Done/Skip with original timestamps); the two new Eliquis cards are Pending",
+      "ok": true,
+      "detail": "{'done': '3', 'pending': '7', 'skipped': '1', 'missed': '0'}"
+    },
+    {
+      "name": "After setting Day 1 to today (today = Day 1): 9 tasks (no Eliquis), entries still byte-identical, today's marks still shown",
+      "ok": true,
+      "detail": "9 {'done': '3', 'pending': '5', 'skipped': '1', 'missed': '0'}"
+    },
+    {
+      "name": "After setting Day 1 to 6 days ago (today = Day 7): 11 tasks (Nexium + Eliquis active) and all earlier entries unchanged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A mark made after the Day 1 changes is stored under today's calendar date (not a day number) and only that entry was added",
+      "ok": true,
+      "detail": "{'status': 'completed', 'markedAt': '2026-12-17T10:50:43.786Z'}"
+    },
+    {
+      "name": "Stats on Day 7 reflect the preserved marks plus the new Eliquis Done: 4 done / 6 pending / 1 skipped / 0 missed",
+      "ok": true,
+      "detail": "{'done': '4', 'pending': '6', 'skipped': '1', 'missed': '0'}"
+    },
+    {
+      "name": "After reload: still Day 7 and the new Eliquis Done mark with its timestamp persists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Future Day 1: hero shows 'Before Day 1', the list is empty with an empty-state message, and no stored entries were removed",
+      "ok": true,
+      "detail": "Before Day 1; tasks=0"
+    },
+    {
+      "name": "Back to the original Day 1 (today = Day 4): 9 tasks, today's original 4 marks shown again with original timestamps, all entries intact",
+      "ok": true,
+      "detail": "{'done': '3', 'pending': '5', 'skipped': '1', 'missed': '0'}"
+    },
+    {
+      "name": "The Eliquis mark made while the app showed Day 7 is retained in local state (not deleted, not counted on Day 4 where Eliquis is inactive)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "No console errors or uncaught page errors across all Day 1 changes",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Phone: changing Day 1 through the bottom-nav Settings and Save stores the new date and shows the live preview",
+      "ok": true,
+      "detail": "Settings saved."
+    },
+    {
+      "name": "Phone: after the change the top-bar pill reads 'Day 2', all 9 tasks render and no horizontal overflow occurs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Phone: the 3-day-old history is still intact after the change",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Phone: no console errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Plan JSON is unchanged by this test (same hash as before the run)",
+      "ok": true,
+      "detail": "152877ed2bec"
+    },
+    {
+      "name": "No commit was made (HEAD still 477ca62)",
+      "ok": true,
+      "detail": "477ca62"
+    }
+  ],
+  "screenshots": [
+    "34-day1-change-before-day4-desktop.png",
+    "35-day1-change-after-day2-desktop.png",
+    "38-day1-change-after-day2-mobile390.png",
+    "36-day1-change-after-day5-desktop.png",
+    "37-day1-change-after-day1-desktop.png",
+    "39-day1-change-before-day1-desktop.png"
+  ],
+  "planSha256": "152877ed2bec34e77eb8d0dfe5f3583c32cc6c0270536fb6f8ccc569883b303c",
+  "seededHistory": {
+    "2026-12-14": {
+      "med:rokacet:08:00": {
+        "status": "completed",
+        "markedAt": "2026-12-14T05:00:00.000Z"
+      },
+      "med:rokacet:13:00": {
+        "status": "completed",
+        "markedAt": "2026-12-14T10:05:00.000Z"
+      },
+      "med:nexium:08:10": {
+        "status": "completed",
+        "markedAt": "2026-12-14T05:12:00.000Z"
+      },
+      "exercise:daily": {
+        "status": "completed",
+        "markedAt": "2026-12-14T06:30:00.000Z"
+      }
+    },
+    "2026-12-15": {
+      "med:rokacet:08:00": {
+        "status": "completed",
+        "markedAt": "2026-12-15T05:01:00.000Z"
+      },
+      "med:optalgin:10:00": {
+        "status": "skipped",
+        "markedAt": "2026-12-15T07:00:00.000Z"
+      }
+    },
+    "2026-12-16": {
+      "med:celcox:18:00": {
+        "status": "missed",
+        "markedAt": "2026-12-16T16:00:00.000Z"
+      },
+      "med:optalgin:22:00": {
+        "status": "completed",
+        "markedAt": "2026-12-16T19:30:00.000Z"
+      }
+    }
+  },
+  "dates": {
+    "today": "2026-12-17",
+    "day1": "2026-12-14",
+    "day2": "2026-12-15",
+    "day3": "2026-12-16"
+  },
+  "entriesBeforeDay1Change": {
+    "2026-12-14": {
+      "med:rokacet:08:00": {
+        "status": "completed",
+        "markedAt": "2026-12-14T05:00:00.000Z"
+      },
+      "med:rokacet:13:00": {
+        "status": "completed",
+        "markedAt": "2026-12-14T10:05:00.000Z"
+      },
+      "med:nexium:08:10": {
+        "status": "completed",
+        "markedAt": "2026-12-14T05:12:00.000Z"
+      },
+      "exercise:daily": {
+        "status": "completed",
+        "markedAt": "2026-12-14T06:30:00.000Z"
+      }
+    },
+    "2026-12-15": {
+      "med:rokacet:08:00": {
+        "status": "completed",
+        "markedAt": "2026-12-15T05:01:00.000Z"
+      },
+      "med:optalgin:10:00": {
+        "status": "skipped",
+        "markedAt": "2026-12-15T07:00:00.000Z"
+      }
+    },
+    "2026-12-16": {
+      "med:celcox:18:00": {
+        "status": "missed",
+        "markedAt": "2026-12-16T16:00:00.000Z"
+      },
+      "med:optalgin:22:00": {
+        "status": "completed",
+        "markedAt": "2026-12-16T19:30:00.000Z"
+      }
+    },
+    "2026-12-17": {
+      "med:rokacet:08:00": {
+        "status": "completed",
+        "markedAt": "2026-12-17T10:50:36.968Z"
+      },
+      "exercise:daily": {
+        "status": "completed",
+        "markedAt": "2026-12-17T10:50:37.117Z"
+      },
+      "med:optalgin:16:00": {
+        "status": "skipped",
+        "markedAt": "2026-12-17T10:50:37.218Z"
+      },
+      "med:nexium:08:10": {
+        "status": "completed",
+        "markedAt": "2026-12-17T10:50:37.322Z"
+      }
+    }
+  },
+  "todayMarkTextsBefore": {
+    "med:rokacet:08:00": "Marked: 17/12/2026 · 12:50",
+    "exercise:daily": "Marked: 17/12/2026 · 12:50",
+    "med:optalgin:16:00": "Marked: 17/12/2026 · 12:50",
+    "med:nexium:08:10": "Marked: 17/12/2026 · 12:50"
+  },
+  "consoleErrors": [],
+  "mobileConsoleErrors": [],
+  "gitHead": "477ca62",
+  "gitStatus": [
+    "M README.md",
+    " M patient_recovery_core_v1_1.json",
+    "?? artifacts/29-plan-update-day5-tasks-390.png",
+    "?? artifacts/29a-plan-update-eliquis-390.png",
+    "?? artifacts/29b-plan-update-nexium-390.png",
+    "?? artifacts/30-plan-update-guidance-390.png",
+    "?? artifacts/31-plan-update-day-1-390.png",
+    "?? artifacts/31-plan-update-day-29-390.png",
+    "?? artifacts/32-plan-update-eliquis-390.png",
+    "?? artifacts/33-plan-update-day5-desktop.png",
+    "?? artifacts/34-day1-change-before-day4-desktop.png",
+    "?? artifacts/35-day1-change-after-day2-desktop.png",
+    "?? artifacts/36-day1-change-after-day5-desktop.png",
+    "?? artifacts/37-day1-change-after-day1-desktop.png",
+    "?? artifacts/38-day1-change-after-day2-mobile390.png",
+    "?? artifacts/39-day1-change-before-day1-desktop.png",
+    "?? artifacts/plan-update-report.json"
+  ],
+  "passed": true,
+  "finishedAt": "2026-12-17T12:50:49.105970+02:00"
+}

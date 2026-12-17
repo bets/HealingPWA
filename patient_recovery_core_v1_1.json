@@ -142,11 +142,14 @@
       "hebrew_name": "נקסיום",
       "dose": 1,
       "dose_unit": "tablet",
-      "times": [],
-      "duration_days": null,
+      "times": [
+        "08:10"
+      ],
+      "duration_days": 28,
       "strength_as_written": "20 mg",
       "start_day": 1,
-      "timing_as_written": "morning on days 1–4; appears under morning and evening heading on days 5–28; frequency needs confirmation",
+      "end_day": 28,
+      "timing_as_written": "8:10am daily for the full 28 days",
       "purpose": "acid suppression",
       "source_ids": [
         "prescription",
@@ -158,22 +161,7 @@
       "pharmacy_reference": {
         "prescription_frequency_per_day": 1,
         "prescription_duration_days": 21
-      },
-      "phases": [
-        {
-          "start_day": 1,
-          "end_day": 4,
-          "periods": [
-            "morning"
-          ]
-        },
-        {
-          "start_day": 5,
-          "end_day": 28,
-          "periods": null,
-          "status": "confirm whether morning only or morning and evening"
-        }
-      ]
+      }
     },
     {
       "id": "laxadine",
@@ -229,7 +217,10 @@
       "hebrew_name": "אליקוויס",
       "dose": 1,
       "dose_unit": "tablet",
-      "times": [],
+      "times": [
+        "08:00",
+        "20:00"
+      ],
       "duration_days": 24,
       "strength_as_written": "2.5 mg",
       "start_day": 5,
@@ -318,10 +309,6 @@
     {
       "id": "pain_treatment_stop_days",
       "text": "Schedule is headed first month but does not specify individual stop dates for Rokacet, Optalgin or Celcox. Pharmacy durations are reference only; confirm stop dates before generating ongoing reminders."
-    },
-    {
-      "id": "nexium_frequency",
-      "text": "Schedule lists Nexium in both phases; confirm whether morning and evening heading applies to Nexium or just Eliquis on days 5–28."
     },
     {
       "id": "laxadine_dose",
